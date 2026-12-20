@@ -426,3 +426,48 @@ def test_confirm_back_summary_catches_swallowed_yes():
     assert (ph["n_trigger"], ph["n_added_by_stt"], ph["n_removed_by_stt"]) == (1, 1, 0)
     assert cb["yes_no"]["by_question"]["Q-ONGOING-01"]["phone"]["n_trigger"] == 1
     assert (cb["flips"]["n"], cb["flips"]["n_triggered"], cb["flips"]["not_triggered"]) == (1, 1, [])
+
+
+def test_null_confidence_asr_skips_calibration_and_matches_other_numbers():
+    """Cohere 等無信心值的 ASR：segments／words 為 null → 信心校準「不適用」；其餘數字與有信心值時相同。"""
+    utts = se.build_utterances(_transcripts(), question_by_id(), {"Q-CHARACTER-01", "Q-REST-02"})
+    doc = _asr_doc(utts)
+    base = se.analyze(se.make_rows(doc, utts), 0.9, 0.75)
+    for r in doc["results"]:
+        r["segments"], r["words"] = None, None
+    rows = se.make_rows(doc, utts)
+    assert all(r["min_word_prob"] is None and r["max_compression_ratio"] is None for r in rows)
+    s = se.analyze(rows, 0.9, 0.75)
+    assert s["calibration"] is None and s["cer"]["by_condition"]["clean"]["n_loops"] is None
+    for k in ("polarity", "extractor", "confirm_back"):
+        assert s[k] == base[k]
+    assert s["cer"]["by_condition"]["phone"]["cer"] == base["cer"]["by_condition"]["phone"]["cer"]
+    md = se.render_md(s, {"model": "fake", "language": "zh", "source": "test", "sessions": [{"wall_s": 3.0}]}, "stt_cohere_x")
+    assert "## 4. 信心校準" in md and "不適用" in md and "AUC" not in md
+
+
+def test_render_md_whisper_report_is_byte_identical_to_committed_1022():
+    """Whisper 的報告文字不得因支援其他 ASR 而改變：用 10-22 報告 JSON 的 rows 重 render，須與已提交的 .md 逐字相同。"""
+    from pathlib import Path
+    from acs_triage.loaders import load_clinical_rules
+    reports = Path(__file__).resolve().parents[1] / "reports"
+    d = json.loads((reports / "stt_whisper_2026-10-22.json").read_text(encoding="utf-8"))
+    th = load_clinical_rules()["thresholds"]
+    s = se.analyze(d["rows"], th["stt_min_confidence_critical"], th["stt_min_confidence"])
+    md = se.render_md(s, d["meta"], "stt_whisper_2026-10-22")
+    assert md == (reports / "stt_whisper_2026-10-22.md").read_text(encoding="utf-8")
+
+
+def test_render_md_non_whisper_has_no_whisper_specific_text():
+    utts = se.build_utterances(_transcripts(), question_by_id(), {"Q-CHARACTER-01", "Q-REST-02"})
+    doc = _asr_doc(utts)
+    for r in doc["results"]:
+        r["segments"], r["words"] = None, None
+    s = se.analyze(se.make_rows(doc, utts), 0.9, 0.75)
+    meta = {"model": "CohereLabs/cohere-transcribe-2.0@abc", "language": "zh", "source": "test", "sessions": [{"wall_s": 3.0}],
+            "transcript_mode": "verbatim", "device": "cpu", "dtype": "torch.float32", "threads": 8,
+            "skipped_conditions": {"phone_prompt": "不支援"}}
+    md = se.render_md(s, meta, "stt_cohere_2026-12-20")
+    assert "Whisper" not in md and "mlx-whisper" not in md and "幻覺 None" not in md
+    assert "cohere-transcribe-2.0" in md.split("\n")[0] and "transcript_mode=verbatim" in md and "stt_cohere_asr.py" in md
+    assert "phone_prompt = phone" not in md and "重複幻覺 不適用 句" in md
