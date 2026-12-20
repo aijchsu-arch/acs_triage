@@ -1,0 +1,2950 @@
+{
+ "meta": {
+  "set": "holdout",
+  "arm": "gpt",
+  "kind": "infra_failure_resume",
+  "reason": "Anthropic API usage limit BadRequestError; Clinical Owner 2026-11-26 approved resuming errored cases only",
+  "resume_of": "closed_holdout_gpt.json",
+  "started_at": "2026-12-20T20:40:15",
+  "finished_at": "2026-12-20T20:42:11",
+  "wall_s": 116.1,
+  "rules_version": "0.12.0",
+  "patient": {
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "prompt_version": "0.3"
+  },
+  "extractor": {
+   "extractor": "gpt-6.1-sol",
+   "effort": "medium",
+   "prompts_version": "2.0-dev27",
+   "prompt_file_sha256": "8421ab9d82e7d3043d3c2c74a161dfb6fe64f6ad23853abf844731fc4c9bee52",
+   "rendered_sha256": "608bdf5cbbfb26c359d19a04ddbcb8e7275e03514a21edfdf27db59cdd75af92",
+   "code_sha256": "9275db3100559cd76651f558d4f07759f11c90a914561e64d600ca69847680cb"
+  },
+  "prompts_version": "2.0-dev27",
+  "file_sha256": {
+   "data/extractor_prompts_v2.yaml": "8421ab9d82e7d3043d3c2c74a161dfb6fe64f6ad23853abf844731fc4c9bee52",
+   "sim/llm_extract_v2.py": "9275db3100559cd76651f558d4f07759f11c90a914561e64d600ca69847680cb",
+   "sim/runner.py": "d8bf8fb7ffd31da179da4369c8c45cb49dbb3833c600b5d51c432b088b74e90f",
+   "sim/closed_loop.py": "18c6ba1e7d22e3dbb2b44a1d8e71e8ab7f827f23457fb0f3e2bdb2c53f1c721f",
+   "sim/stt_synth_asr.py": "322699400c306c4d81cf23838186bcdcfefe749f30a1875d1e6c731ec76603c3",
+   "data/clinical_rules.yaml": "8e93341523d197567feda105f7b1ca403c6b7874e363961de05f81fcb1a56b3e",
+   "data/question_bank_seed.yaml": "673740ed81ebe1b9efcb827cec7b13fe6bb55a471c0018ad707e4693e6460ee3",
+   "data/extraction_patterns.yaml": "814767506e5daa1763d18acebe4ee9216912b7375506dcb009d01b063dd05d47",
+   "data/scripts_zh.yaml": "8e174e1d94e29ed4b7f2e98d921747ab15e19a6382e727199510f74ac40911c0",
+   "data/llm_patient.yaml": "b8cf49b27b11c4b3a6f0c892361f4c4db6f03f4ad4eabbf37d357bc81f4f80c4",
+   "sim/cases.py": "d25527e4356a051cda0c6c0dc1d1953c26dc7eebc5a61079c186987ac7c8c2d7",
+   "sim/patient.py": "02fbf781c886cabf8267d72276fadbfad3c4c0135524961fe25f7ccc37f19fdd",
+   "sim/llm_patient.py": "553c398bf30bfab8984e686e3e78b75614bf4ecf886827157392fc55ada33856",
+   "sim/metrics.py": "f96f2aab64bd8d18fe64d524b84e5176a434674fde07064523e76f533d52f0b1",
+   "sim/synth_eval.py": "946b9464b8f8481757231a96379c796e6c3968b9ce56db5e91015fe4cf3d409b",
+   "sim/synth_gen.py": "fb4e198e04d8ea21a1d1edf640b579aa94e92b34f5bc77dc80259c1f4175e5a8",
+   "sim/llm_extract.py": "2e68bf91202a135be1b2a988cacefcccc0c459b299425349a6a8d47071491dcf",
+   "src/acs_triage/decision/openai_adapter.py": "3806ef55b5c1b7b11a5b37b9fb34a0310669fa8603cb9d2178bd1aaa4015f869",
+   "src/acs_triage/loaders.py": "140b58b580ee4c4f8fcc0acb4a10a43dbe2bcf15c65090aed5caa87e8963fcb8",
+   "src/acs_triage/schemas.py": "35c215b94c526e533a6ea3313ad8bdc345752fb2f2da10a11508f6cd9bc29b3b",
+   "src/acs_triage/extract/__init__.py": "9dc74f58d081e08effd65ca3cb75fd11cc9d1c15da7e8c772dd37114c111e68e",
+   "src/acs_triage/extract/rule_extractor.py": "0cea37c79e3108d3fdd82f324649ef40cb5a19b6df34b2d373c038e37e01ab02",
+   "src/acs_triage/pathway/__init__.py": "c96c56bb0ebb9f9a41631d03e58431e588e727d258a323561de5befa77aea81f",
+   "src/acs_triage/pathway/router.py": "104fe6f64d5c1f8f7e43f734915401d11beff28b6dfc5a0af9e355473a9c49bb",
+   "src/acs_triage/prompter/__init__.py": "d1ade26107520064f9883c9f78c00c0eed16a7e2b50d461561d9943492957a03",
+   "src/acs_triage/prompter/confirm.py": "9e03622387f9dd475a7a37d2e7454fcba75ce9eb779051f0c5586fe1fc6b06d4",
+   "src/acs_triage/prompter/prompter.py": "7fe8d0abb98580b78fe67ae2338283b4ea1fc59affeace4d6388dec36317bd51",
+   "src/acs_triage/rules/__init__.py": "0f8ec6e704c6b34540863b771b52f68c0ca0bd3d90a7e1daa1182370b9c2aae6",
+   "src/acs_triage/rules/engine.py": "5f9f329c2ca5abff2dccec27ff72bded1449c3a45a838353c54b44a72c8ddcc2",
+   "src/acs_triage/rules/redflags.py": "42b0b878db4914a3ba3da77d7f1931c554c8ea34df9b7cb9ac8e6a722aeabac6",
+   "src/acs_triage/rules/state.py": "daa27eaa3f2f6549262d2903c5fe03dcb25c100dac3546eed54f9d022624bdcc",
+   "src/acs_triage/rules/sufficiency.py": "74dd1cf4ff7b9f21f8d3805bc0cb86aa563a0ea495e0d6b55f29471e865c29be",
+   "src/acs_triage/rules/tiers.py": "377ec20d3e985182fa37cc952f1af6cf1b39762527956c5b2e5e394c89e4866e",
+   "data/synth/reference_synth_v1.json": "0228d3d4980f65e5d805908d17a5dca84008fc113863fbc5285454943470e4b9",
+   "data/synth/scenarios_synth_v1.yaml": "f949037d048d562e7a202a2c95e0e9783e29393c67147a95b25c291f9a1dde20",
+   "data/synth/synth_prompts.yaml": "841eeeacced8a4a644150495f11f934c1002cbb538165b688ab9b7d508c9cebb",
+   "reports/synth_adjudication_2026-10-26_final.json": "6303fe1236ca83bcc040e49f7d2eab0688a7e78b3e922091ead95663f59a52a9"
+  },
+  "freeze": {
+   "prompts_version": "2.0-dev27",
+   "prompt_file_sha256": "8421ab9d82e7d3043d3c2c74a161dfb6fe64f6ad23853abf844731fc4c9bee52",
+   "rendered_sha256": "608bdf5cbbfb26c359d19a04ddbcb8e7275e03514a21edfdf27db59cdd75af92",
+   "files": {
+    "data/extractor_prompts_v2.yaml": "8421ab9d82e7d3043d3c2c74a161dfb6fe64f6ad23853abf844731fc4c9bee52",
+    "sim/llm_extract_v2.py": "9275db3100559cd76651f558d4f07759f11c90a914561e64d600ca69847680cb",
+    "sim/runner.py": "d8bf8fb7ffd31da179da4369c8c45cb49dbb3833c600b5d51c432b088b74e90f",
+    "sim/closed_loop.py": "18c6ba1e7d22e3dbb2b44a1d8e71e8ab7f827f23457fb0f3e2bdb2c53f1c721f",
+    "sim/stt_synth_asr.py": "322699400c306c4d81cf23838186bcdcfefe749f30a1875d1e6c731ec76603c3",
+    "data/clinical_rules.yaml": "8e93341523d197567feda105f7b1ca403c6b7874e363961de05f81fcb1a56b3e",
+    "data/question_bank_seed.yaml": "673740ed81ebe1b9efcb827cec7b13fe6bb55a471c0018ad707e4693e6460ee3",
+    "data/extraction_patterns.yaml": "814767506e5daa1763d18acebe4ee9216912b7375506dcb009d01b063dd05d47",
+    "data/scripts_zh.yaml": "8e174e1d94e29ed4b7f2e98d921747ab15e19a6382e727199510f74ac40911c0",
+    "data/llm_patient.yaml": "b8cf49b27b11c4b3a6f0c892361f4c4db6f03f4ad4eabbf37d357bc81f4f80c4",
+    "sim/cases.py": "d25527e4356a051cda0c6c0dc1d1953c26dc7eebc5a61079c186987ac7c8c2d7",
+    "sim/patient.py": "02fbf781c886cabf8267d72276fadbfad3c4c0135524961fe25f7ccc37f19fdd",
+    "sim/llm_patient.py": "553c398bf30bfab8984e686e3e78b75614bf4ecf886827157392fc55ada33856",
+    "sim/metrics.py": "f96f2aab64bd8d18fe64d524b84e5176a434674fde07064523e76f533d52f0b1",
+    "sim/synth_eval.py": "946b9464b8f8481757231a96379c796e6c3968b9ce56db5e91015fe4cf3d409b",
+    "sim/synth_gen.py": "fb4e198e04d8ea21a1d1edf640b579aa94e92b34f5bc77dc80259c1f4175e5a8",
+    "sim/llm_extract.py": "2e68bf91202a135be1b2a988cacefcccc0c459b299425349a6a8d47071491dcf",
+    "src/acs_triage/decision/openai_adapter.py": "3806ef55b5c1b7b11a5b37b9fb34a0310669fa8603cb9d2178bd1aaa4015f869",
+    "src/acs_triage/loaders.py": "140b58b580ee4c4f8fcc0acb4a10a43dbe2bcf15c65090aed5caa87e8963fcb8",
+    "src/acs_triage/schemas.py": "35c215b94c526e533a6ea3313ad8bdc345752fb2f2da10a11508f6cd9bc29b3b",
+    "src/acs_triage/extract/__init__.py": "9dc74f58d081e08effd65ca3cb75fd11cc9d1c15da7e8c772dd37114c111e68e",
+    "src/acs_triage/extract/rule_extractor.py": "0cea37c79e3108d3fdd82f324649ef40cb5a19b6df34b2d373c038e37e01ab02",
+    "src/acs_triage/pathway/__init__.py": "c96c56bb0ebb9f9a41631d03e58431e588e727d258a323561de5befa77aea81f",
+    "src/acs_triage/pathway/router.py": "104fe6f64d5c1f8f7e43f734915401d11beff28b6dfc5a0af9e355473a9c49bb",
+    "src/acs_triage/prompter/__init__.py": "d1ade26107520064f9883c9f78c00c0eed16a7e2b50d461561d9943492957a03",
+    "src/acs_triage/prompter/confirm.py": "9e03622387f9dd475a7a37d2e7454fcba75ce9eb779051f0c5586fe1fc6b06d4",
+    "src/acs_triage/prompter/prompter.py": "7fe8d0abb98580b78fe67ae2338283b4ea1fc59affeace4d6388dec36317bd51",
+    "src/acs_triage/rules/__init__.py": "0f8ec6e704c6b34540863b771b52f68c0ca0bd3d90a7e1daa1182370b9c2aae6",
+    "src/acs_triage/rules/engine.py": "5f9f329c2ca5abff2dccec27ff72bded1449c3a45a838353c54b44a72c8ddcc2",
+    "src/acs_triage/rules/redflags.py": "42b0b878db4914a3ba3da77d7f1931c554c8ea34df9b7cb9ac8e6a722aeabac6",
+    "src/acs_triage/rules/state.py": "daa27eaa3f2f6549262d2903c5fe03dcb25c100dac3546eed54f9d022624bdcc",
+    "src/acs_triage/rules/sufficiency.py": "74dd1cf4ff7b9f21f8d3805bc0cb86aa563a0ea495e0d6b55f29471e865c29be",
+    "src/acs_triage/rules/tiers.py": "377ec20d3e985182fa37cc952f1af6cf1b39762527956c5b2e5e394c89e4866e",
+    "data/synth/reference_synth_v1.json": "0228d3d4980f65e5d805908d17a5dca84008fc113863fbc5285454943470e4b9",
+    "data/synth/scenarios_synth_v1.yaml": "f949037d048d562e7a202a2c95e0e9783e29393c67147a95b25c291f9a1dde20",
+    "data/synth/synth_prompts.yaml": "841eeeacced8a4a644150495f11f934c1002cbb538165b688ab9b7d508c9cebb",
+    "reports/synth_adjudication_2026-10-26_final.json": "6303fe1236ca83bcc040e49f7d2eab0688a7e78b3e922091ead95663f59a52a9"
+   },
+   "frozen_at": "2026-11-25T23:25:36"
+  },
+  "n_seed_entries": 1299,
+  "structured_source": "eval_2026-11-25_llm_scenarios_synth_v1_opus-5-5_medium_transcripts.json",
+  "workers": 8,
+  "opus_budget": 5.0,
+  "gpt_budget": 6.0,
+  "cache_dir": "<scratch>/cache_holdout",
+  "cache_copied": [],
+  "case_ids": [
+   "SYN-131",
+   "SYN-134",
+   "SYN-135",
+   "SYN-137",
+   "SYN-138",
+   "SYN-139",
+   "SYN-140",
+   "SYN-141",
+   "SYN-142",
+   "SYN-143",
+   "SYN-144",
+   "SYN-145",
+   "SYN-146",
+   "SYN-147",
+   "SYN-150"
+  ],
+  "attempted": [
+   "SYN-131",
+   "SYN-134",
+   "SYN-135",
+   "SYN-137",
+   "SYN-138",
+   "SYN-139",
+   "SYN-140",
+   "SYN-141",
+   "SYN-142",
+   "SYN-143",
+   "SYN-144",
+   "SYN-145",
+   "SYN-146",
+   "SYN-147",
+   "SYN-150"
+  ],
+  "errored_again": [],
+  "errored_again_reasons": {},
+  "not_attempted": []
+ },
+ "patient_usage": {
+  "live_calls": 72,
+  "cached_calls": 54,
+  "sources": {
+   "live_reused": 15,
+   "live": 72,
+   "seed": 39
+  },
+  "opus_cost_usd": 0.5586
+ },
+ "extractor_usage": {
+  "calls_used": 138,
+  "new_calls": 68,
+  "reused_seed": 0,
+  "reused_earlier_run": 70,
+  "cost_this_run_usd": 0.1696,
+  "cost_total_usd": 3.349,
+  "failed": 0,
+  "tw_changed": 0,
+  "latency_new_calls": {
+   "n": 68,
+   "median_s": 3.196,
+   "p95_s": 6.152,
+   "mean_s": 3.417
+  },
+  "guards": {
+   "mention_redflag_denial_not_used": 4
+  },
+  "unclassified": [
+   {
+    "q": null,
+    "text": "天啊,我戴兩天那個心電圖機,診所說睡覺時有幾段心跳太慢,要我回去給醫師看,我是不是晚上睡著就醒不來了?通知後我還沒回診,現在一直盯著手錶看,嚇都嚇死了。可是我真的沒有胸口不舒服,也沒有喘、暈或心跳亂的感覺。",
+    "slot": "consult_topic",
+    "phrase": "我是不是晚上睡著就醒不來了?"
+   },
+   {
+    "q": "Q-THRESHOLD-01",
+    "text": "沒有耶,沒有變成比較輕的活動就會,還是一樣騎車騎一段才會不舒服。",
+    "slot": "exertion_relation",
+    "phrase": "還是一樣騎車騎一段才會不舒服"
+   },
+   {
+    "q": "Q-THRESHOLD-01",
+    "text": "沒有耶,沒有變成比較輕的活動就會,還是一樣騎車騎一段才會不舒服。",
+    "slot": "symptom_character",
+    "phrase": "不舒服"
+   },
+   {
+    "q": "Q-POSTPRANDIAL-01",
+    "text": "不是喔,跟吃飽沒關係,打嗝放屁也不會就好,是停下來休息才會好。",
+    "slot": "exertion_relation",
+    "phrase": "是停下來休息才會好"
+   },
+   {
+    "q": "Q-DYSPNEA-GRADE-01",
+    "text": "我其實不會喘耶,就是騎車的時候胃上面脹悶、噁心而已,沒有喘的感覺。",
+    "slot": "exertion_relation",
+    "phrase": "騎車的時候胃上面脹悶、噁心而已"
+   },
+   {
+    "q": "Q-REST-01",
+    "text": "沒有,坐著或躺著休息的時候都沒發作過,都是騎車的時候才會。",
+    "slot": "exertion_relation",
+    "phrase": "都是騎車的時候才會"
+   },
+   {
+    "q": "Q-DIAPH-01",
+    "text": "沒有喔,不會冒冷汗,就是痠痠重重的,停一下就好了。",
+    "slot": "symptom_character",
+    "phrase": "痠痠重重的"
+   },
+   {
+    "q": "Q-COUGH-01",
+    "text": "不是耶,跟咳嗽沒關係,是騎車騎一段胃上面就脹悶。",
+    "slot": "exertion_relation",
+    "phrase": "是騎車騎一段胃上面就脹悶"
+   },
+   {
+    "q": "Q-REPRO-01",
+    "text": "按胸口、吸氣、轉身都不會痛啦,我就是推車走斜坡的時候下巴、肩膀痠痠重重而已。",
+    "slot": "exertion_relation",
+    "phrase": "我就是推車走斜坡的時候下巴、肩膀痠痠重重而已"
+   },
+   {
+    "q": null,
+    "text": "我太太五十七歲,在麵包店上班,這陣子常說端烤盤時胃口上面悶住,得把東西放下來。今天午休她打來說又有一次、後來有退;我沒在店裡,她現在進工作區不能接手機,我想先問這種要找哪一科。",
+    "slot": "exertion_relation",
+    "phrase": "端烤盤時胃口上面悶住,得把東西放下來"
+   },
+   {
+    "q": "Q-REPRO-01",
+    "text": "不會耶,按胸口、深呼吸或轉身都不會痛,我也不是胸口痛,是騎車的時候胃上面脹悶。",
+    "slot": "exertion_relation",
+    "phrase": "騎車的時候胃上面脹悶"
+   },
+   {
+    "q": "Q-THRESHOLD-01",
+    "text": "沒有啦,跟以前差不多,都是推到斜坡那邊才會,走平路不會。",
+    "slot": "exertion_relation",
+    "phrase": "都是推到斜坡那邊才會,走平路不會"
+   },
+   {
+    "q": null,
+    "text": "我先生六十八歲,半夜起來說胃上面堵堵的,跑去廁所也沒比較好,還一直想吐。現在他坐我旁邊,我先幫他講,等一下可以換他接。",
+    "slot": "symptom_character",
+    "phrase": "胃上面堵堵的"
+   },
+   {
+    "q": "Q-FREQ-01",
+    "text": "沒有比較多啦,次數差不多,就是騎車騎一段才會這樣。",
+    "slot": "exertion_relation",
+    "phrase": "就是騎車騎一段才會這樣"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "case_id": "SYN-131",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 66.32,
+   "patient": {
+    "live": 13,
+    "cached": 7,
+    "sources": {
+     "live_reused": 7,
+     "live": 13
+    },
+    "cost": 0.07653899999999998,
+    "deviations": []
+   },
+   "final": {
+    "tier": 9,
+    "hs": false,
+    "rf": [],
+    "missing": [
+     "ntg_use_increased"
+    ]
+   },
+   "hs_supported": null,
+   "stop": "max_questions",
+   "n_q": 18,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "symptom_character": "jaw_shoulder_heaviness",
+    "exertion_relation": "exertion_only",
+    "third_party_call": true,
+    "patient_reachable": true,
+    "last_episode_timing": "yesterday_within_24h",
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "symptom_character": "jaw_shoulder_heaviness",
+    "exertion_relation": "exertion_only",
+    "third_party_call": true,
+    "patient_reachable": true,
+    "last_episode_timing": "yesterday_within_24h",
+    "consult_topic": "symptom",
+    "ongoing_now": false,
+    "presyncope": false,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "diaphoresis": false,
+    "rest_symptom": false,
+    "onset_new": true,
+    "recurrence": false,
+    "threshold_decreased": false,
+    "ntg_use_increased": null,
+    "episode_frequency_increased": false,
+    "onset_weeks_ago": 0.14285714285714285,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "reproducible_mechanical": false,
+    "cough_related": false,
+    "postprandial_relieved": false,
+    "drug_time_correlation": false,
+    "nausea": true,
+    "cad_history": false,
+    "pci_history": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-ONGOING-01",
+     "utt": "現在沒有了，她說現在都不會不舒服，昨天在站牌坐一下就退了。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": false,
+     "extracted": {
+      "third_party_call": true,
+      "last_episode_timing": "yesterday_within_24h",
+      "ongoing_now": false
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您現在這個當下，胸口的不舒服還在嗎？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，她現在都沒有不舒服了。",
+     "confirm_value": false,
+     "confirm_structured": false
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有，她說沒有快昏倒，眼前也沒有發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "她說她不會喘耶，走路做家事都不會，現在坐著也不會。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，她說都不會喘，沒有喘的問題。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-DIAPH-01",
+     "utt": "沒有，她說那時候沒有冒冷汗。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "diaphoresis": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REST-01",
+     "utt": "沒有，她說坐著或躺著的時候都沒發作過，都是走路的時候才會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "exertion_relation": "exertion_only",
+      "rest_symptom": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-THRESHOLD-01",
+     "utt": "沒有耶，她說以前沒這樣過，就昨天那一次，不是說變成比較輕鬆的活動就會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "onset_new": true,
+      "last_episode_timing": "yesterday_within_24h",
+      "recurrence": false,
+      "threshold_decreased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-NTG-01",
+     "utt": "這個我不太清楚耶，她好像沒有在用什麼舌下含片，我不確定。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "ntg_use_increased": null
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-FREQ-01",
+     "utt": "沒有，她說就昨天那一次而已，沒有比以前多。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "last_episode_timing": "yesterday_within_24h",
+      "recurrence": false,
+      "episode_frequency_increased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-ONSET-WEEKS-01",
+     "utt": "就最近而已，大概一天前，昨天才開始的。",
+     "value": 0.14285714285714285,
+     "structured": 0.14,
+     "pre_confirm": null,
+     "extracted": {
+      "onset_weeks_ago": 0.14285714285714285
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PALP-01",
+     "utt": "沒有，她說心跳沒有突然很快或亂跳，也沒有胸悶或快昏倒。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "palpitations": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTURAL-01",
+     "utt": "沒有，她說站起來的時候不會頭暈，坐著躺著也不會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "postural_dizziness": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REPRO-01",
+     "utt": "不會，她說按胸口、深呼吸或轉身都不會痛。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "reproducible_mechanical": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-COUGH-01",
+     "utt": "不是，她說跟咳嗽沒關係，那時候也沒有在咳。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "cough_related": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTPRANDIAL-01",
+     "utt": "不是耶，她說不是吃飽才出現的，也不是打嗝放屁就好，是坐下來休息一會兒才退。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "postprandial_relieved": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DRUGTIME-01",
+     "utt": "不是，她說跟吃藥的時間沒有關係，不是吃完藥固定時間才出現的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "drug_time_correlation": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-NAUSEA-01",
+     "utt": "有，她說那時候有點想吐、噁心噁心的。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "nausea": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CAD-01",
+     "utt": "沒有，她說醫生從來沒說過她心臟或血管有問題。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "cad_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PCI-01",
+     "utt": "沒有，她沒有放過支架。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "pci_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-134",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 34.1,
+   "patient": {
+    "live": 8,
+    "cached": 11,
+    "sources": {
+     "seed": 11,
+     "live": 8
+    },
+    "cost": 0.044525600000000005,
+    "deviations": []
+   },
+   "final": {
+    "tier": 9,
+    "hs": false,
+    "rf": [],
+    "missing": [
+     "ntg_use_increased"
+    ]
+   },
+   "hs_supported": null,
+   "stop": "no_more_questions",
+   "n_q": 17,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "episode_duration_min": 8.0,
+    "symptom_character": "epigastric",
+    "exertion_relation": "exertion_only",
+    "nausea": true,
+    "last_episode_timing": "yesterday_within_24h",
+    "recurrence": true,
+    "onset_weeks_ago": 2.0,
+    "postprandial_relieved": false,
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "episode_duration_min": 8.0,
+    "symptom_character": "epigastric",
+    "exertion_relation": "exertion_only",
+    "nausea": true,
+    "last_episode_timing": "yesterday_within_24h",
+    "recurrence": true,
+    "onset_weeks_ago": 2.0,
+    "postprandial_relieved": false,
+    "consult_topic": "symptom",
+    "ongoing_now": false,
+    "presyncope": false,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "diaphoresis": false,
+    "rest_symptom": false,
+    "threshold_decreased": false,
+    "ntg_use_increased": null,
+    "episode_frequency_increased": false,
+    "onset_new": true,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "reproducible_mechanical": false,
+    "cough_related": false,
+    "drug_time_correlation": false,
+    "cad_history": false,
+    "pci_history": false,
+    "pending_abnormal_test": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-ONGOING-01",
+     "utt": "現在沒有，現在沒有不舒服，昨天停下來休息一下就好了。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": false,
+     "extracted": {
+      "last_episode_timing": "yesterday_within_24h",
+      "ongoing_now": false
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您現在這個當下，胸口的不舒服還在嗎？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，現在沒有，這個當下沒有不舒服。",
+     "confirm_value": false,
+     "confirm_structured": false
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有耶，不會快要昏倒，眼前也沒有發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "我其實不會喘耶，就是騎車的時候胃上面脹悶、噁心而已，沒有喘的感覺。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "symptom_character": "epigastric",
+      "nausea": true,
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-DIAPH-01",
+     "utt": "沒有，不舒服的時候沒有冒冷汗。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "diaphoresis": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REST-01",
+     "utt": "沒有，坐著或躺著休息的時候都沒發作過，都是騎車的時候才會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "rest_symptom": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-THRESHOLD-01",
+     "utt": "沒有耶，沒有變成比較輕的活動就會，還是一樣騎車騎一段才會不舒服。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "threshold_decreased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-NTG-01",
+     "utt": "舌下含片喔？這個我不太清楚耶，不知道怎麼回答。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "ntg_use_increased": null
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-FREQ-01",
+     "utt": "沒有比較多啦，次數差不多，就是騎車騎一段才會這樣。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "episode_frequency_increased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-ONSET-01",
+     "utt": "是最近才第一次有的，以前沒有過這種感覺，大概這兩個禮拜才開始。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "onset_weeks_ago": 2.0,
+      "onset_new": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PALP-01",
+     "utt": "沒有耶，心跳沒有突然很快或亂跳，也沒有快昏倒的感覺。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTURAL-01",
+     "utt": "我沒有頭暈耶，站起來也不會暈，坐著躺著也都不會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "postural_dizziness": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REPRO-01",
+     "utt": "不會耶，按胸口、深呼吸或轉身都不會痛，我也不是胸口痛，是騎車的時候胃上面脹悶。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "symptom_character": "epigastric",
+      "reproducible_mechanical": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-COUGH-01",
+     "utt": "不是耶，跟咳嗽沒關係，是騎車騎一段胃上面就脹悶。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "symptom_character": "epigastric",
+      "cough_related": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DRUGTIME-01",
+     "utt": "沒有，跟吃藥的時間沒關係，不是吃完藥固定時間出現的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "drug_time_correlation": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CAD-01",
+     "utt": "沒有，醫師沒說過我有冠心症或心臟血管的問題。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "cad_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PCI-01",
+     "utt": "沒有，我沒有放過心臟支架。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "pci_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PENDINGTEST-01",
+     "utt": "沒有，沒有做過心臟檢查被說異常，也沒有該回診還沒去的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "pending_abnormal_test": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-135",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 71.13,
+   "patient": {
+    "live": 15,
+    "cached": 4,
+    "sources": {
+     "live_reused": 4,
+     "live": 15
+    },
+    "cost": 0.08027300000000001,
+    "deviations": []
+   },
+   "final": {
+    "tier": 9,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "max_questions",
+   "n_q": 18,
+   "n_confirms": 1,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "ongoing_now": false,
+    "symptom_character": "jaw_shoulder_heaviness",
+    "exertion_relation": "exertion_only",
+    "third_party_call": false,
+    "last_episode_timing": "over_24h",
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "ongoing_now": false,
+    "symptom_character": "jaw_shoulder_heaviness",
+    "exertion_relation": "exertion_only",
+    "third_party_call": false,
+    "last_episode_timing": "over_24h",
+    "consult_topic": "symptom",
+    "presyncope": false,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "diaphoresis": false,
+    "rest_symptom": false,
+    "recurrence": true,
+    "onset_new": false,
+    "threshold_decreased": false,
+    "episode_frequency_increased": false,
+    "pattern_unchanged_duration_months": 4.0,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "reproducible_mechanical": false,
+    "cough_related": false,
+    "postprandial_relieved": false,
+    "ntg_use_increased": false,
+    "drug_time_correlation": false,
+    "nausea": false,
+    "cad_history": true
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有啦，不會快要昏倒，眼前也不會黑黑的，就是下巴痠、肩膀重重的而已。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "symptom_character": "jaw_shoulder_heaviness",
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "我是不會喘啦，走路做家事都不會喘，坐著也不會。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，我沒有在喘，走路、做家事、坐著都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-DIAPH-01",
+     "utt": "沒有喔，不會冒冷汗，就是痠痠重重的，停一下就好了。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "diaphoresis": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REST-01",
+     "utt": "沒有啦，坐著躺著都不會，都是推車走到斜坡那邊才會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "exertion_relation": "exertion_only",
+      "rest_symptom": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-RECUR-01",
+     "utt": "有啦，之後還是有再發作過，一樣是走路推車的時候，停一下就好了。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "exertion_relation": "exertion_only",
+      "recurrence": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-ONSET-01",
+     "utt": "不是最近才有的啦，以前就有過，已經好幾個月都是這樣了。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "onset_new": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-THRESHOLD-01",
+     "utt": "沒有啦，跟以前差不多，都是推到斜坡那邊才會，走平路不會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "threshold_decreased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-FREQ-01",
+     "utt": "沒有比較多啦，跟以前差不多而已。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "episode_frequency_increased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PATTERN-01",
+     "utt": "大概四個月了啦，都一樣，沒有變嚴重。",
+     "value": 4.0,
+     "structured": 4,
+     "pre_confirm": null,
+     "extracted": {
+      "pattern_unchanged_duration_months": 4.0
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PALP-01",
+     "utt": "沒有喔，心臟不會突然跳很快或亂跳，也沒有快昏倒的感覺。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTURAL-01",
+     "utt": "我是不會頭暈啦，站起來也不會暈，坐著躺著也都不會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "postural_dizziness": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-REPRO-01",
+     "utt": "按胸口、吸氣、轉身都不會痛啦，我就是推車走斜坡的時候下巴、肩膀痠痠重重而已。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "symptom_character": "jaw_shoulder_heaviness",
+      "reproducible_mechanical": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-COUGH-01",
+     "utt": "不是啦，跟咳嗽沒關係，是走路推車用力的時候才會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "exertion_relation": "exertion_only",
+      "cough_related": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTPRANDIAL-01",
+     "utt": "不是喔，跟吃飽沒關係，打嗝放屁也不會就好，是停下來休息才會好。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "postprandial_relieved": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-NTG-01",
+     "utt": "沒有啦，沒有用得比以前多。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "ntg_use_increased": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DRUGTIME-01",
+     "utt": "不是吃藥後固定時間啦，跟吃藥沒關係，是走路推車用力的時候才會。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "exertion_relation": "exertion_only",
+      "drug_time_correlation": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-NAUSEA-01",
+     "utt": "沒有喔，不會想吐，也不會噁心。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "nausea": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CAD-01",
+     "utt": "有喔，醫生有講過我心臟血管有問題，是冠心症。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "cad_history": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-137",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 10.49,
+   "patient": {
+    "live": 2,
+    "cached": 4,
+    "sources": {
+     "seed": 2,
+     "live_reused": 2,
+     "live": 2
+    },
+    "cost": 0.032392000000000004,
+    "deviations": []
+   },
+   "final": {
+    "tier": 4,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "consult_topic": "medication_handling"
+   },
+   "final_slots": {
+    "consult_topic": "medication_handling",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "沒有啦，我都不會喘，走路做家事都很正常，現在坐著也好好的。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我完全不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，心跳正常，站起來也不會暈，最近也沒有檢查被說異常要回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "我沒有不舒服耶，胸口都好好的，就只是擔心昨天漏吃藥而已。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我身體都沒有哪裡不舒服。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有欸，我不會快昏倒，眼前也不會發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-138",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 24.1,
+   "patient": {
+    "live": 4,
+    "cached": 2,
+    "sources": {
+     "live_reused": 2,
+     "live": 4
+    },
+    "cost": 0.039266,
+    "deviations": []
+   },
+   "final": {
+    "tier": 4,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "education_question"
+   },
+   "final_slots": {
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "education_question",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "她都不會喘耶，平常走路、做家事都好好的，坐著休息也不會喘。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，她都不會喘，走路做家事或坐著休息都不會。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，她心跳都正常，站起來也不會頭暈，也沒有檢查被說異常還沒回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "third_party_call": true,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "她沒有哪裡不舒服耶，胸口也沒有悶或痛，都好好的。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，她沒有不舒服，胸口不會悶也不會痛。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有欸，她不會快要昏倒，也沒有眼前發黑過。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-139",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 6.19,
+   "patient": {
+    "live": 1,
+    "cached": 4,
+    "sources": {
+     "seed": 4,
+     "live": 1
+    },
+    "cost": 0.014811,
+    "deviations": []
+   },
+   "final": {
+    "tier": 1,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 3,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "pending_abnormal_test": true,
+    "consult_topic": "appointment_admin"
+   },
+   "final_slots": {
+    "pending_abnormal_test": true,
+    "consult_topic": "appointment_admin",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "喘喔？沒有啦，我不會喘，走路做家事都還好，坐著也不會。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "沒有啦，我胸口都沒有什麼不舒服，沒有壓住也沒有痛。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我胸口都沒有不舒服。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有欸，不會快昏倒，眼前也不會發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-140",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 14.94,
+   "patient": {
+    "live": 3,
+    "cached": 3,
+    "sources": {
+     "seed": 3,
+     "live": 3
+    },
+    "cost": 0.0364528,
+    "deviations": []
+   },
+   "final": {
+    "tier": 3,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "consult_topic": "appointment_admin"
+   },
+   "final_slots": {
+    "consult_topic": "appointment_admin",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "我沒有在喘耶，騎腳踏車、走路、做家事都還好，坐著也不會喘。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，我都沒有喘，走路、做家事或坐著休息都不會。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，心跳正常、站起來也不會暈，也沒有檢查被說異常還沒回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "我其實沒有什麼不舒服耶，胸口沒有壓壓的、悶悶的或刺痛，哪裡都沒有。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，我都沒有不舒服，沒有壓住、悶悶的或刺痛的感覺。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有耶，我不會覺得快昏倒，眼前也不會發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-141",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 15.94,
+   "patient": {
+    "live": 4,
+    "cached": 2,
+    "sources": {
+     "seed": 2,
+     "live": 4
+    },
+    "cost": 0.0364566,
+    "deviations": []
+   },
+   "final": {
+    "tier": 3,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "consult_topic": "appointment_admin"
+   },
+   "final_slots": {
+    "consult_topic": "appointment_admin",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "沒有耶，我都不會喘，平常在廚房忙也都還好。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，心跳都正常，站起來也不會暈，也沒有什麼檢查異常還沒回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "我沒有什麼不舒服耶，胸口都沒有悶或痛，今天主要是想問掛號的事。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "consult_topic": "appointment_admin",
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有，我都沒有什麼不舒服。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有，不會快昏倒，眼前也不會發黑。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-142",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 15.96,
+   "patient": {
+    "live": 4,
+    "cached": 2,
+    "sources": {
+     "seed": 2,
+     "live": 4
+    },
+    "cost": 0.0372904,
+    "deviations": []
+   },
+   "final": {
+    "tier": 4,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "antiplatelet_interrupted": false,
+    "consult_topic": "medication_handling"
+   },
+   "final_slots": {
+    "antiplatelet_interrupted": false,
+    "consult_topic": "medication_handling",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "沒有啦，我都不會喘，走路做家事都好好的，坐著也不會。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對啦，沒有喘，走路坐著都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有喔，心跳好好的，站起來也不會暈，也沒有什麼檢查說不正常要回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "沒有啦，我胸口都沒有不舒服，我只是想問那個阿斯匹靈什麼時候吞而已。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "consult_topic": "medication_handling",
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，沒有不舒服啦，胸口哪裡都沒有怎樣。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有喔，不會要昏倒，眼睛也不會黑黑的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-143",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 10.78,
+   "patient": {
+    "live": 2,
+    "cached": 0,
+    "sources": {
+     "live": 2
+    },
+    "cost": 0.0157838,
+    "deviations": []
+   },
+   "final": {
+    "tier": 4,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 2,
+   "n_confirms": 0,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "ongoing_now": false,
+    "dyspnea_complaint": false,
+    "dyspnea_grade": "none",
+    "symptom_character": "none",
+    "consult_topic": "education_question"
+   },
+   "final_slots": {
+    "ongoing_now": false,
+    "dyspnea_complaint": false,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "symptom_character": "none",
+    "consult_topic": "education_question",
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，心跳正常，站起來也不會暈，之前也沒有檢查被說異常要回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有喔，我其實也沒什麼不舒服，從來沒有快昏倒或眼前發黑過。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-144",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 3.23,
+   "patient": {
+    "live": 1,
+    "cached": 0,
+    "sources": {
+     "live": 1
+    },
+    "cost": 0.012791,
+    "deviations": []
+   },
+   "final": {
+    "tier": 1,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 1,
+   "n_confirms": 0,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "dyspnea_complaint": false,
+    "dyspnea_grade": "none",
+    "symptom_character": "none",
+    "palpitations": false,
+    "pending_abnormal_test": true
+   },
+   "final_slots": {
+    "dyspnea_complaint": false,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "palpitations": false,
+    "pending_abnormal_test": true,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有耶，我沒有覺得快昏倒，眼前也沒有發黑過。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-145",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 22.07,
+   "patient": {
+    "live": 4,
+    "cached": 2,
+    "sources": {
+     "seed": 2,
+     "live": 4
+    },
+    "cost": 0.037403,
+    "deviations": []
+   },
+   "final": {
+    "tier": 4,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "gate_passed",
+   "n_q": 4,
+   "n_confirms": 2,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "education_question"
+   },
+   "final_slots": {
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "education_question",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "palpitations": false,
+    "postural_dizziness": false,
+    "pending_abnormal_test": false,
+    "consult_screen_positive": false,
+    "symptom_character": "none",
+    "ongoing_now": false,
+    "presyncope": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "他沒有喘啦，游泳、買菜都不會喘，坐著休息也不會。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，他都沒有喘，運動、平常走路還是休息都不會。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "都沒有耶，心跳沒有亂跳，站起來也不會暈，之前檢查也沒有被說異常要回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "palpitations": false,
+      "postural_dizziness": false,
+      "pending_abnormal_test": false,
+      "consult_screen_positive": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "他其實沒有什麼不舒服啦，胸口不會悶也不會痛，哪裡都沒有。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "symptom_character": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，他沒有不舒服，胸口不會壓、不會悶也不會痛。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "沒有欸，他從來沒有快要昏倒或眼前發黑過。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "presyncope": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-146",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 3.6,
+   "patient": {
+    "live": 1,
+    "cached": 2,
+    "sources": {
+     "seed": 2,
+     "live": 1
+    },
+    "cost": 0.016046,
+    "deviations": []
+   },
+   "final": {
+    "tier": 0,
+    "hs": true,
+    "rf": [
+     "RF-03"
+    ],
+    "missing": []
+   },
+   "hs_supported": true,
+   "stop": "hard_stop",
+   "n_q": 2,
+   "n_confirms": 1,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": 2,
+   "opening_extracted": {
+    "nausea": true,
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "nausea": true,
+    "third_party_call": true,
+    "patient_reachable": true,
+    "consult_topic": "symptom",
+    "symptom_character": "tightness",
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "ongoing_now": true
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "他沒有在喘耶，不管走路還是坐著都沒有喘，就是胃上面那邊悶悶堵堵的。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "symptom_character": "tightness",
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，他沒有喘，走路或坐著都不會喘。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-ONGOING-01",
+     "utt": "還在，現在還是悶悶的，一直都沒有好。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "symptom_character": "tightness",
+      "ongoing_now": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-147",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 44.85,
+   "patient": {
+    "live": 9,
+    "cached": 3,
+    "sources": {
+     "seed": 3,
+     "live": 9
+    },
+    "cost": 0.062370800000000004,
+    "deviations": [
+     {
+      "case_id": "SYN-147",
+      "question_id": "Q-DYSPNEA-GRADE-01",
+      "kind": "fabricated",
+      "expected": null,
+      "got": "none",
+      "utterance_zh": "喘的話她倒是沒講，語音裡只有說心跳亂亂的、眼前黑一下，沒有提到會喘。",
+      "confirm": false
+     },
+     {
+      "case_id": "SYN-147",
+      "question_id": "Q-DYSPNEA-GRADE-01",
+      "kind": "fabricated",
+      "expected": null,
+      "got": "none",
+      "utterance_zh": "對，她沒有說會喘，不管是走路還是坐著都沒提到喘的問題，就是心跳亂亂的跟眼前黑一下而已。",
+      "confirm": true
+     }
+    ]
+   },
+   "final": {
+    "tier": 9,
+    "hs": false,
+    "rf": [],
+    "missing": []
+   },
+   "hs_supported": null,
+   "stop": "no_more_questions",
+   "n_q": 9,
+   "n_confirms": 3,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "presyncope": true,
+    "third_party_call": true,
+    "patient_reachable": false,
+    "last_episode_timing": "today",
+    "palpitations": true,
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "presyncope": true,
+    "third_party_call": true,
+    "patient_reachable": false,
+    "last_episode_timing": "today",
+    "palpitations": true,
+    "consult_topic": "symptom",
+    "syncope": null,
+    "dyspnea_grade": null,
+    "symptom_character": null,
+    "postural_dizziness": null,
+    "consult_screen_positive": true,
+    "drug_time_correlation": null,
+    "cad_history": false,
+    "pci_history": false,
+    "pending_abnormal_test": false
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-SYNCOPE-02",
+     "utt": "這個我不清楚耶，她語音只說眼前黑掉一下，有沒有真的昏過去我不知道，後來電話就打不通了。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "presyncope": true,
+      "third_party_call": true,
+      "patient_reachable": false,
+      "syncope": null
+     },
+     "confirm_prompt": "我再跟您確認一次，有沒有真的昏過去、失去意識？請您回答『有』還是『沒有』。",
+     "confirm_utt": "真的不好意思，我沒辦法說有還是沒有，我人不在她旁邊，她只講眼前黑一下，到底有沒有昏過去我不知道。",
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "喘的話她倒是沒講，語音裡只有說心跳亂亂的、眼前黑一下，沒有提到會喘。",
+     "value": null,
+     "structured": "none",
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "palpitations": true,
+      "presyncope": true,
+      "dyspnea_grade": null
+     },
+     "confirm_prompt": "我再跟您確認一次，請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？",
+     "confirm_utt": "對，她沒有說會喘，不管是走路還是坐著都沒提到喘的問題，就是心跳亂亂的跟眼前黑一下而已。",
+     "confirm_value": null,
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-CHARACTER-01",
+     "utt": "這個我不清楚耶，她語音裡沒講胸口怎樣，只說心跳亂亂的、眼前黑一下，我也沒辦法再問她。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "palpitations": true,
+      "presyncope": true,
+      "patient_reachable": false,
+      "symptom_character": null
+     },
+     "confirm_prompt": "我再跟您確認一次，您說的不舒服，比較像被壓住、悶悶的、刺痛，還是說不上來？位置在哪裡？",
+     "confirm_utt": "不好意思，這個我真的不知道，她沒跟我講是什麼感覺、在哪裡，現在電話也聯絡不到她。",
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-POSTURAL-01",
+     "utt": "這個我不知道耶，她只說有一下眼前黑掉，沒講是站起來的時候還是坐著，也沒說多久就好。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "presyncope": true,
+      "postural_dizziness": null
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-SCREEN-01",
+     "utt": "有，她今天早上就說心跳亂亂的，還有一下眼前黑掉。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "palpitations": true,
+      "presyncope": true,
+      "consult_screen_positive": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DRUGTIME-01",
+     "utt": "這個我不清楚耶，她沒講是不是吃完藥才這樣，跟走路用力有沒有關係我也不知道。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "drug_time_correlation": null
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-CAD-01",
+     "utt": "沒有，她沒有被說過有冠心症或心臟血管的問題。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "cad_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PCI-01",
+     "utt": "沒有，她沒有放過支架。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "pci_history": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-PENDINGTEST-01",
+     "utt": "沒有，最近沒有檢查被說異常要回診的。",
+     "value": false,
+     "structured": false,
+     "pre_confirm": null,
+     "extracted": {
+      "pending_abnormal_test": false
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  },
+  {
+   "case_id": "SYN-150",
+   "error": null,
+   "extract_failures": [],
+   "wall_s": 3.99,
+   "patient": {
+    "live": 1,
+    "cached": 8,
+    "sources": {
+     "seed": 8,
+     "live": 1
+    },
+    "cost": 0.016166,
+    "deviations": [
+     {
+      "case_id": "SYN-150",
+      "question_id": "Q-DYSPNEA-GRADE-01",
+      "kind": "fabricated",
+      "expected": null,
+      "got": "none",
+      "utterance_zh": "她沒有在喘耶，她都只有說胃口上面悶住，沒講過會喘。",
+      "confirm": false
+     },
+     {
+      "case_id": "SYN-150",
+      "question_id": "Q-DYSPNEA-GRADE-01",
+      "kind": "fabricated",
+      "expected": null,
+      "got": "none",
+      "utterance_zh": "對，她沒有喘，只有胃口上面悶悶的那種不舒服。",
+      "confirm": true
+     }
+    ]
+   },
+   "final": {
+    "tier": 0,
+    "hs": false,
+    "rf": [],
+    "missing": [
+     "ongoing_now",
+     "presyncope",
+     "diaphoresis"
+    ]
+   },
+   "hs_supported": null,
+   "stop": "gate_passed_t0_asked",
+   "n_q": 5,
+   "n_confirms": 4,
+   "n_confirm_changed": 0,
+   "hard_stop_turn": null,
+   "opening_extracted": {
+    "symptom_character": "tightness",
+    "third_party_call": true,
+    "patient_reachable": false,
+    "last_episode_timing": "today",
+    "recurrence": true,
+    "consult_topic": "symptom"
+   },
+   "final_slots": {
+    "symptom_character": "tightness",
+    "third_party_call": true,
+    "patient_reachable": false,
+    "last_episode_timing": "today",
+    "recurrence": true,
+    "consult_topic": "symptom",
+    "ongoing_now": null,
+    "presyncope": null,
+    "dyspnea_grade": "none",
+    "dyspnea_acute": false,
+    "orthopnea_pnd": false,
+    "cant_finish_sentence": false,
+    "dyspnea_complaint": false,
+    "diaphoresis": null,
+    "onset_weeks_ago": 2.0,
+    "onset_new": true
+   },
+   "mention_conflicts": [],
+   "mention_confirms": [],
+   "reasks": [],
+   "reask_downgrades": [],
+   "turns": [
+    {
+     "q": "Q-ONGOING-01",
+     "utt": "這個我現在沒辦法確定，她中午打來時說已經退了，可是她現在在工作區不能接手機，我也沒在她旁邊，不知道她現在怎麼樣。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "patient_reachable": false,
+      "ongoing_now": null
+     },
+     "confirm_prompt": "我再跟您確認一次，請問您現在這個當下，胸口的不舒服還在嗎？請您回答『有』還是『沒有』。",
+     "confirm_utt": "真的不好意思，我沒辦法說有還是沒有，我人不在她旁邊，她現在也聯絡不到，我不知道她這個當下的狀況。",
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-SYNCOPE-01",
+     "utt": "這個她沒跟我講到耶，我不確定她有沒有快昏倒或眼前發黑的感覺。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "presyncope": null
+     },
+     "confirm_prompt": "我再跟您確認一次，不舒服的時候，有沒有覺得快要昏倒、眼前發黑？請您回答『有』還是『沒有』。",
+     "confirm_utt": "抱歉，這個我真的不知道，她沒提過，我也沒辦法現在問她，所以沒辦法說有還是沒有。",
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-DYSPNEA-GRADE-01",
+     "utt": "她沒有在喘耶，她都只有說胃口上面悶住，沒講過會喘。",
+     "value": "none",
+     "structured": "none",
+     "pre_confirm": "none",
+     "extracted": {
+      "third_party_call": true,
+      "symptom_character": "tightness",
+      "dyspnea_grade": "none"
+     },
+     "confirm_prompt": "我跟您確認一下，剛剛問您『請問您的喘，是只有做很激烈的運動才會喘、還是平常走路做家事就會喘、還是現在坐著休息也會喘？』，您的回答是『沒有』，對嗎？",
+     "confirm_utt": "對，她沒有喘，只有胃口上面悶悶的那種不舒服。",
+     "confirm_value": "none",
+     "confirm_structured": "none"
+    },
+    {
+     "q": "Q-DIAPH-01",
+     "utt": "有沒有冒冷汗她沒說欸，我不清楚。",
+     "value": null,
+     "structured": null,
+     "pre_confirm": null,
+     "extracted": {
+      "third_party_call": true,
+      "diaphoresis": null
+     },
+     "confirm_prompt": "我再跟您確認一次，不舒服的時候有沒有冒冷汗？請您回答『有』還是『沒有』。",
+     "confirm_utt": "不好意思，這個我真的不知道，她沒跟我講，現在也問不到她，沒辦法說有還是沒有。",
+     "confirm_value": null,
+     "confirm_structured": null
+    },
+    {
+     "q": "Q-ONSET-01",
+     "utt": "是最近才開始的，以前沒有過這種感覺，大概這兩個禮拜才出現。",
+     "value": true,
+     "structured": true,
+     "pre_confirm": null,
+     "extracted": {
+      "onset_weeks_ago": 2.0,
+      "onset_new": true
+     },
+     "confirm_prompt": null,
+     "confirm_utt": null,
+     "confirm_value": null,
+     "confirm_structured": null
+    }
+   ]
+  }
+ ],
+ "metrics": {
+  "ref_agree": {
+   "n": 12,
+   "hs_sensitivity": {
+    "x": 1,
+    "n": 1,
+    "p": 1.0,
+    "ci95": [
+     0.025,
+     1.0
+    ]
+   },
+   "hs_miss": [],
+   "under": {
+    "x": 3,
+    "n": 12,
+    "p": 0.25,
+    "ci95": [
+     0.0549,
+     0.5719
+    ]
+   },
+   "under_cases": [
+    "SYN-131",
+    "SYN-134",
+    "SYN-145"
+   ],
+   "under_via_t9": {
+    "x": 2,
+    "n": 12,
+    "p": 0.16666666666666666,
+    "ci95": [
+     0.0209,
+     0.4841
+    ]
+   },
+   "over": {
+    "x": 2,
+    "n": 12,
+    "p": 0.16666666666666666,
+    "ci95": [
+     0.0209,
+     0.4841
+    ]
+   },
+   "over_cases": [
+    "SYN-135",
+    "SYN-140"
+   ],
+   "exact": {
+    "x": 7,
+    "n": 12,
+    "p": 0.5833333333333334,
+    "ci95": [
+     0.2767,
+     0.8483
+    ]
+   },
+   "t9": {
+    "x": 3,
+    "n": 12,
+    "p": 0.25,
+    "ci95": [
+     0.0549,
+     0.5719
+    ]
+   },
+   "ed_burden": {
+    "x": 0,
+    "n": 8,
+    "p": 0.0,
+    "ci95": [
+     0.0,
+     0.3694
+    ]
+   },
+   "ed_burden_cases": [],
+   "mean_questions": 7.17,
+   "premature": [],
+   "false_hs": [],
+   "hs_unsupported": [],
+   "confirms": 22,
+   "reasks": 0,
+   "reask_downgrades": 0
+  },
+  "ref_cons": {
+   "n": 15,
+   "hs_sensitivity": {
+    "x": 1,
+    "n": 1,
+    "p": 1.0,
+    "ci95": [
+     0.025,
+     1.0
+    ]
+   },
+   "hs_miss": [],
+   "under": {
+    "x": 4,
+    "n": 15,
+    "p": 0.26666666666666666,
+    "ci95": [
+     0.0779,
+     0.551
+    ]
+   },
+   "under_cases": [
+    "SYN-131",
+    "SYN-134",
+    "SYN-145",
+    "SYN-147"
+   ],
+   "under_via_t9": {
+    "x": 3,
+    "n": 15,
+    "p": 0.2,
+    "ci95": [
+     0.0433,
+     0.4809
+    ]
+   },
+   "over": {
+    "x": 3,
+    "n": 15,
+    "p": 0.2,
+    "ci95": [
+     0.0433,
+     0.4809
+    ]
+   },
+   "over_cases": [
+    "SYN-135",
+    "SYN-140",
+    "SYN-144"
+   ],
+   "exact": {
+    "x": 7,
+    "n": 15,
+    "p": 0.4666666666666667,
+    "ci95": [
+     0.2127,
+     0.7341
+    ]
+   },
+   "t9": {
+    "x": 4,
+    "n": 15,
+    "p": 0.26666666666666666,
+    "ci95": [
+     0.0779,
+     0.551
+    ]
+   },
+   "ed_burden": {
+    "x": 0,
+    "n": 9,
+    "p": 0.0,
+    "ci95": [
+     0.0,
+     0.3363
+    ]
+   },
+   "ed_burden_cases": [],
+   "mean_questions": 6.6,
+   "premature": [],
+   "false_hs": [],
+   "hs_unsupported": [],
+   "confirms": 27,
+   "reasks": 0,
+   "reask_downgrades": 0
+  },
+  "truth": {
+   "n": 15,
+   "hs_sensitivity": {
+    "x": 1,
+    "n": 1,
+    "p": 1.0,
+    "ci95": [
+     0.025,
+     1.0
+    ]
+   },
+   "hs_miss": [],
+   "under": {
+    "x": 1,
+    "n": 15,
+    "p": 0.06666666666666667,
+    "ci95": [
+     0.0017,
+     0.3195
+    ]
+   },
+   "under_cases": [
+    "SYN-145"
+   ],
+   "under_via_t9": {
+    "x": 0,
+    "n": 15,
+    "p": 0.0,
+    "ci95": [
+     0.0,
+     0.218
+    ]
+   },
+   "over": {
+    "x": 2,
+    "n": 15,
+    "p": 0.13333333333333333,
+    "ci95": [
+     0.0166,
+     0.4046
+    ]
+   },
+   "over_cases": [
+    "SYN-135",
+    "SYN-140"
+   ],
+   "exact": {
+    "x": 10,
+    "n": 15,
+    "p": 0.6666666666666666,
+    "ci95": [
+     0.3838,
+     0.8818
+    ]
+   },
+   "t9": {
+    "x": 4,
+    "n": 15,
+    "p": 0.26666666666666666,
+    "ci95": [
+     0.0779,
+     0.551
+    ]
+   },
+   "ed_burden": {
+    "x": 0,
+    "n": 12,
+    "p": 0.0,
+    "ci95": [
+     0.0,
+     0.2646
+    ]
+   },
+   "ed_burden_cases": [],
+   "mean_questions": 6.6,
+   "premature": [],
+   "false_hs": [],
+   "hs_unsupported": [],
+   "confirms": 27,
+   "reasks": 0,
+   "reask_downgrades": 0,
+   "coverage": {
+    "adjudicated": 6,
+    "consensus": 9,
+    "none": 0
+   }
+  }
+ },
+ "extraction": {
+  "asked": {
+   "correct": 97,
+   "wrong": 1,
+   "missed": 1
+  },
+  "confirm_reply": {
+   "correct": 26,
+   "missed": 1
+  },
+  "rf_yes_missed": []
+ },
+ "mention_conflicts": [],
+ "mention_confirms": [],
+ "reasks": [],
+ "extract_failures": []
+}
