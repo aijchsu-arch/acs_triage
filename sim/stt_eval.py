@@ -296,7 +296,7 @@ def make_rows(asr: dict, utterances: list[dict]) -> list[dict[str, Any]]:
         ref_x = ref_ext.setdefault(r["id"], extract(ref))
         hyp_x, hyp_raw_x = extract(hyp_tw), extract(hyp)
         slot_ids = sorted({s["slot_id"] for s in u["sources"] if s["slot_id"]})
-        feats = confidence_features(r["segments"], r["words"])
+        feats = confidence_features(r["segments"], r["words"]) if r["segments"] is not None else dict.fromkeys(FEATURES)   # null = ASR 無信心值（如 Cohere）
         flip = polarity_flip(ref, hyp_p)
         lead_r, lead_h = lead_polarity(ref), lead_polarity(hyp_p)
         rows.append({
@@ -311,7 +311,7 @@ def make_rows(asr: dict, utterances: list[dict]) -> list[dict[str, Any]]:
             "ext_diff": hyp_x != ref_x, "ext_diff_raw": hyp_raw_x != ref_x,
             "ext_diff_slots": sorted(k for k in set(ref_x) | set(hyp_x) if ref_x.get(k) != hyp_x.get(k)),
             "ext_asked_diff": any(ref_x.get(s) != hyp_x.get(s) for s in slot_ids),
-            "max_compression_ratio": max((x["compression_ratio"] for x in r["segments"]), default=0.0),
+            "max_compression_ratio": max((x["compression_ratio"] for x in r["segments"]), default=0.0) if r["segments"] is not None else None,
             **feats,
             "error": c > CER_ERROR_THRESHOLD or flip,
             "elapsed_s": r["elapsed_s"],
@@ -338,7 +338,8 @@ def cer_summary(rows: list[dict]) -> dict[str, Any]:
     capped = sum(min(r["edits"], r["ref_len"]) for r in rows)
     return {"n": n, "ref_chars": chars, "edits": edits, "cer": _ratio(edits, chars),
             "cer_capped": _ratio(capped, chars),
-            "n_loops": sum(r["max_compression_ratio"] > LOOP_COMPRESSION_RATIO for r in rows),
+            "n_loops": (None if any(r["max_compression_ratio"] is None for r in rows)
+                        else sum(r["max_compression_ratio"] > LOOP_COMPRESSION_RATIO for r in rows)),
             "mean_utt_cer": mean(r["cer"] for r in rows) if n else None,
             "share_cer_gt_threshold": _ratio(sum(r["cer"] > CER_ERROR_THRESHOLD for r in rows), n),
             "share_exact": _ratio(sum(r["edits"] == 0 for r in rows), n)}
@@ -478,7 +479,8 @@ def analyze(rows: list[dict], thr_critical: float, thr_other: float) -> dict[str
                       "differing_slots": {c: dict(Counter(k for r in g for k in r["ext_diff_slots"]).most_common())
                                           for c, g in by_cond.items()}}
     cal_groups = {**by_cond, "ALL": rows}
-    s["calibration"] = {"cer_error_threshold": CER_ERROR_THRESHOLD, "thresholds": THRESHOLDS,
+    has_conf = all(r[f] is not None for r in rows for f in FEATURES)          # 無信心值的 ASR：信心校準不適用
+    s["calibration"] = None if not has_conf else {"cer_error_threshold": CER_ERROR_THRESHOLD, "thresholds": THRESHOLDS,
                         "policy_thresholds": {"critical": thr_critical, "other": thr_other},
                         "by_condition": {c: calibration_for(g) for c, g in cal_groups.items()},
                         "policy": {c: policy_for(g, thr_critical, thr_other) for c, g in cal_groups.items()}}
@@ -506,7 +508,7 @@ def summary_bullets(s: dict[str, Any]) -> list[str]:
     gated = lambda c, k="n_flip": sum(s["polarity"]["by_condition_qtype"][c].get(q, {}).get(k, 0) for q in ("redflag", "critical"))
     pol = s["polarity"]
     out = ["- CER：" + "；".join(f"{c} {pct(s['cer']['by_condition'][c]['cer'])}（單句上限 100% 後 {pct(s['cer']['by_condition'][c]['cer_capped'])}，"
-                                   f"重複幻覺 {s['cer']['by_condition'][c]['n_loops']} 句）" for c in conds) + "。",
+                                   f"重複幻覺 {'不適用' if s['cer']['by_condition'][c]['n_loops'] is None else s['cer']['by_condition'][c]['n_loops']} 句）" for c in conds) + "。",
            "- 極性翻轉（句，ref 與 hyp 的否定判定不同）：" + "；".join(
                f"{c} {s['polarity']['by_condition'][c]['n_flip']}/{s['polarity']['by_condition'][c]['n']}（紅旗＋關鍵題 {gated(c)}）" for c in conds) + "。",
            f"- 上述翻轉合計 {pol['n_flip_records']} 筆（句 × 條件），多是同一句在不同條件重複出現，實際只有 {pol['n_flip_distinct_utterances']} 個不同句子。",
@@ -515,6 +517,9 @@ def summary_bullets(s: dict[str, Any]) -> list[str]:
                f"{c} {s['polarity']['by_condition'][c]['n_lead_lost_pos'] + s['polarity']['by_condition'][c]['n_lead_lost_neg']}/"
                f"{s['polarity']['by_condition'][c]['n_lead_ref_pos'] + s['polarity']['by_condition'][c]['n_lead_ref_neg']}" for c in conds) + "。",
            "- 抽取器輸出與 ref 不同：" + "；".join(f"{c} {pct(s['extractor']['by_condition'][c]['diff_rate'])}" for c in conds) + "。"]
+    if cal is None:
+        out.append("- 信心校準：不適用（此 ASR 無信心分數）。")
+        return out
     a = cal["by_condition"]["ALL"]
     out.append(f"- 信心值 AUC（全部條件，錯誤 {a['n_error']}／{a['n']} 句、翻轉 {a['n_flip']} 句）：" + "；".join(
         f"{f} 錯誤 {num(a['auc_error'][f])}、翻轉 {num(a['auc_flip'][f])}" for f in FEATURES) + "。")
@@ -532,9 +537,11 @@ def summary_bullets(s: dict[str, Any]) -> list[str]:
 def render_md(s: dict[str, Any], asr_meta: dict[str, Any], stem: str) -> str:
     conds = s["conditions"]
     cal = s["calibration"]
-    thr_c, thr_o = cal["policy_thresholds"]["critical"], cal["policy_thresholds"]["other"]
+    thr_c, thr_o = (cal["policy_thresholds"]["critical"], cal["policy_thresholds"]["other"]) if cal else (None, None)
     wall = sum(x["wall_s"] for x in asr_meta.get("sessions", []))
-    L: list[str] = [f"# STT 評估：本機 Whisper × 合成電話語音（{stem.removeprefix('stt_whisper_')}）\n"]
+    whisper = "whisper" in asr_meta["model"].lower()                  # 非 Whisper（如 Cohere）：不寫 Whisper 專屬文字
+    asr_name = "Whisper" if whisper else asr_meta["model"].split("/")[-1].split("@")[0]
+    L: list[str] = [f"# STT 評估：本機 {asr_name} × 合成電話語音（{stem.removeprefix('stt_whisper_') if whisper else stem.rsplit('_', 1)[-1]}）\n"]
     L.append("""> **限制（先讀）**：本報告用 macOS 系統語音合成「標準國語」病人回答，再模擬電話線路（300–3400 Hz 帶通、8 kHz G.711 μ-law）。
 > 沒有台語、沒有國台語夾雜、沒有高齡口音與喘氣停頓、沒有環境噪音、沒有真實電話壓縮與回音，語速平穩、咬字清楚。
 > 因此這裡的數字是 **樂觀上限**：真實病人只會更差，不能拿來宣稱 STT 達標，也**不能用來定案** 0.9／0.75 門檻。
@@ -545,21 +552,33 @@ def render_md(s: dict[str, Any], asr_meta: dict[str, Any], stem: str) -> str:
     L.extend(summary_bullets(s))
     L.append("")
     L.append("## 0. 設定\n")
-    L.append(f"- 模型：`{asr_meta['model']}`（本機快取，離線）；language={asr_meta['language']}、temperature=0、word_timestamps=True；音檔來源：{asr_meta['source']}。")
+    if whisper:
+        L.append(f"- 模型：`{asr_meta['model']}`（本機快取，離線）；language={asr_meta['language']}、temperature=0、word_timestamps=True；音檔來源：{asr_meta['source']}。")
+    else:
+        L.append(f"- 模型：`{asr_meta['model']}`（本機，離線）；language={asr_meta['language']}、transcript_mode={asr_meta.get('transcript_mode')}、"
+                 f"device={asr_meta.get('device')}、dtype={asr_meta.get('dtype')}、threads={asr_meta.get('threads')}；音檔來源：{asr_meta['source']}。")
     L.append(f"- 句數：{s['n_utterances']} 句（開場白與病人回答依文字去重）× 條件 {len(conds)} = {s['n_records']} 筆轉寫。")
-    L.append(f"- 條件：{', '.join(f'`{c}`' for c in conds)}（clean = 16 kHz 乾淨；phone = 電話音質；phone_prompt = phone + initial_prompt）。")
-    L.append(f"- 耗時：Whisper 轉寫合計 {s['asr_seconds']:.0f} 秒（約 {s['asr_seconds'] / max(s['n_records'], 1):.2f} 秒／筆）；含合成與載入的牆鐘時間 {wall:.0f} 秒。")
+    cond_desc = {"clean": "clean = 16 kHz 乾淨", "phone": "phone = 電話音質", "phone_prompt": "phone_prompt = phone + initial_prompt"}
+    if whisper:
+        L.append(f"- 條件：{', '.join(f'`{c}`' for c in conds)}（clean = 16 kHz 乾淨；phone = 電話音質；phone_prompt = phone + initial_prompt）。")
+    else:
+        L.append(f"- 條件：{', '.join(f'`{c}`' for c in conds)}（{'；'.join(cond_desc.get(c, c) for c in conds)}）。")
+        for c, why in asr_meta.get("skipped_conditions", {}).items():
+            L.append(f"- 未跑條件：`{c}`（{why}）。")
+    L.append(f"- 耗時：{'Whisper' if whisper else 'ASR'} 轉寫合計 {s['asr_seconds']:.0f} 秒（約 {s['asr_seconds'] / max(s['n_records'], 1):.2f} 秒／筆）；含合成與載入的牆鐘時間 {wall:.0f} 秒。")
     L.append("- 題型：紅旗題 = `priority: redflag`；關鍵題 = Q-CHARACTER-01／Q-REST-02（`stt_critical_questions`）；兩者系統門檻 0.9，其餘 0.75（D-43、D-46）。"
              "同一句出現在多種題型時取最嚴重者（紅旗 > 關鍵 > 其他 > 開場白）。\n")
 
     # ---- 1. CER
     L.append("## 1. 字錯率（CER）\n")
     L.append("CER = Σ 編輯距離 / Σ 參考字數（micro 平均），參考與轉寫皆經 NFKC、繁轉簡、阿拉伯數字轉中文數字、兩→二、去標點空白。"
-             f"「CER>{CER_ERROR_THRESHOLD}」= 該句有超過一成字錯。Whisper 在 temperature=0（無 fallback）時偶爾陷入重複迴圈（壓縮比 > {LOOP_COMPRESSION_RATIO}），"
-             "一句的插入字數可遠超參考長度而灌高 micro CER，所以另列「單句錯誤上限為參考長度」的 CER（= Σ min(編輯距離, 參考字數) / Σ 參考字數）。\n")
+             f"「CER>{CER_ERROR_THRESHOLD}」= 該句有超過一成字錯。" + (
+                 f"Whisper 在 temperature=0（無 fallback）時偶爾陷入重複迴圈（壓縮比 > {LOOP_COMPRESSION_RATIO}），"
+                 "一句的插入字數可遠超參考長度而灌高 micro CER，所以另列「單句錯誤上限為參考長度」的 CER（= Σ min(編輯距離, 參考字數) / Σ 參考字數）。\n" if whisper else
+                 "另列「單句錯誤上限為參考長度」的 CER（= Σ min(編輯距離, 參考字數) / Σ 參考字數）；此 ASR 無壓縮比，重複幻覺句數不適用。\n"))
     L.append("**依條件**\n")
     L.append(table(["條件", "句數", "參考字數", "CER", "CER（單句上限 100%）", "重複幻覺句數", f"句 CER>{CER_ERROR_THRESHOLD}", "完全正確"],
-                   [[c, v["n"], v["ref_chars"], pct(v["cer"]), pct(v["cer_capped"]), v["n_loops"], pct(v["share_cer_gt_threshold"]), pct(v["share_exact"])]
+                   [[c, v["n"], v["ref_chars"], pct(v["cer"]), pct(v["cer_capped"]), "不適用" if v["n_loops"] is None else v["n_loops"], pct(v["share_cer_gt_threshold"]), pct(v["share_exact"])]
                     for c, v in s["cer"]["by_condition"].items()]))
     voices = sorted({v for c in s["cer"]["by_condition_voice"].values() for v in c})
     L.append("**依語音 × 條件**\n")
@@ -610,10 +629,10 @@ def render_md(s: dict[str, Any], asr_meta: dict[str, Any], stem: str) -> str:
     L.append("## 3. 抽取器受 ASR 影響\n")
     L.append("對 ref（原始文字）與 hyp 各跑 `acs_triage.extract.extract()`，比較整份輸出是否相同。**只衡量 ASR 造成的差異，不評抽取器本身**；"
              "現行關鍵詞抽取器對許多否定回答本來就回傳空 dict，所以差異率是下限。"
-             "hyp 先做 NFKC＋簡轉繁（`hyp_tw`，代表 STT adapter 應有的輸出）；「未轉換」欄是直接餵 Whisper 原文。"
+             "hyp 先做 NFKC＋簡轉繁（`hyp_tw`，代表 STT adapter 應有的輸出）；「未轉換」欄是直接餵 " + ("Whisper" if whisper else "ASR") + " 原文。"
              "「被問 slot」= 只比較該句對應題目的 slot。\n")
     ex = s["extractor"]["by_condition"]
-    L.append(table(["條件", "句數", "ref 抽到東西", "輸出不同（繁體化後）", "輸出不同（原文）", "被問 slot 不同", "Whisper 輸出需簡轉繁的比例"],
+    L.append(table(["條件", "句數", "ref 抽到東西", "輸出不同（繁體化後）", "輸出不同（原文）", "被問 slot 不同", ("Whisper" if whisper else "ASR") + " 輸出需簡轉繁的比例"],
                    [[c, v["n"], v["n_ref_nonempty"], f"{v['n_diff']}（{pct(v['diff_rate'])}）", f"{v['n_diff_raw']}（{pct(v['diff_rate_raw'])}）",
                      f"{v['n_asked_diff']}/{v['n_with_asked_slot']}（{pct(v['asked_diff_rate'])}）", pct(v["script_converted_rate"])]
                     for c, v in ex.items()]))
@@ -626,47 +645,51 @@ def render_md(s: dict[str, Any], asr_meta: dict[str, Any], stem: str) -> str:
 
     # ---- 4. 校準
     L.append("## 4. 信心校準\n")
-    L.append(f"錯誤 = CER>{CER_ERROR_THRESHOLD} **或** 極性翻轉。特徵：`mean_avg_logprob`（各 segment 平均）、`min_word_prob`、`mean_word_prob`（逐字機率，排除純標點 token）。"
-             "AUC 以「信心越低越可能錯」計，0.5 = 無鑑別力、1.0 = 完美。重問 = 特徵 < 門檻（比照 runner 的 `conf < thr`）。\n")
-    L.append("**AUC**\n")
-    rows_auc = []
-    for c, v in cal["by_condition"].items():
-        rows_auc.append([c, v["n"], v["n_error"], v["n_flip"]] + [num(v["auc_error"][f]) for f in FEATURES]
-                        + [num(v["auc_error_gated"][f]) for f in FEATURES] + [num(v["auc_flip"][f]) for f in FEATURES])
-    L.append(table(["條件", "句數", "錯誤數", "翻轉數"] + [f"AUC錯誤·{f}" for f in FEATURES] + [f"AUC錯誤·紅旗+關鍵·{f}" for f in FEATURES]
-                   + [f"AUC翻轉·{f}" for f in FEATURES], rows_auc))
-    L.append("（`ALL` = 所有條件合併；AUC 翻轉欄在翻轉數太少時不穩定，僅供參考。）\n")
-    for f in ("min_word_prob", "mean_word_prob"):
-        L.append(f"**門檻表：`{f}`**（★ = 系統現行門檻 0.75／0.9）\n")
+    if cal is None:
+        L.append("不適用：此 ASR 沒有信心分數（segments／words 為 null）。\n")
+    else:
+        L.append(f"錯誤 = CER>{CER_ERROR_THRESHOLD} **或** 極性翻轉。特徵：`mean_avg_logprob`（各 segment 平均）、`min_word_prob`、`mean_word_prob`（逐字機率，排除純標點 token）。"
+                 "AUC 以「信心越低越可能錯」計，0.5 = 無鑑別力、1.0 = 完美。重問 = 特徵 < 門檻（比照 runner 的 `conf < thr`）。\n")
+        L.append("**AUC**\n")
+        rows_auc = []
         for c, v in cal["by_condition"].items():
-            L.append(f"{c}（句數 {v['n']}、錯誤 {v['n_error']}、翻轉 {v['n_flip']}）\n")
-            L.append(table(["門檻", "被要求重問", "抓到的錯誤", "抓到的極性翻轉", "重問中真有錯"],
-                           [[("★ " if t["threshold"] in MARK_THRESHOLDS else "") + f"{t['threshold']:.2f}",
-                             f"{t['n_reask']}/{t['n']}（{pct(t['reask_rate'])}）",
-                             f"{t['n_error_caught']}/{t['n_error']}（{pct(t['error_caught'])}）",
-                             f"{t['n_flip_caught']}/{t['n_flip']}（{pct(t['flip_caught'])}）", pct(t["precision"])]
-                            for t in v["threshold_table"][f]]))
-    L.append(f"**依系統現行政策**（紅旗題＋關鍵題 < {thr_c}、其他 < {thr_o} 才重問）\n")
-    prow = []
-    for c, v in cal["policy"].items():
+            rows_auc.append([c, v["n"], v["n_error"], v["n_flip"]] + [num(v["auc_error"][f]) for f in FEATURES]
+                            + [num(v["auc_error_gated"][f]) for f in FEATURES] + [num(v["auc_flip"][f]) for f in FEATURES])
+        L.append(table(["條件", "句數", "錯誤數", "翻轉數"] + [f"AUC錯誤·{f}" for f in FEATURES] + [f"AUC錯誤·紅旗+關鍵·{f}" for f in FEATURES]
+                       + [f"AUC翻轉·{f}" for f in FEATURES], rows_auc))
+        L.append("（`ALL` = 所有條件合併；AUC 翻轉欄在翻轉數太少時不穩定，僅供參考。）\n")
         for f in ("min_word_prob", "mean_word_prob"):
-            p = v[f]
-            prow.append([c, f, f"{p['n_reask']}/{p['n']}（{pct(p['reask_rate'])}）",
-                         f"{p['subgroups']['gated']['n_reask']}/{p['subgroups']['gated']['n']}（{pct(p['subgroups']['gated']['reask_rate'])}）",
-                         f"{p['subgroups']['other']['n_reask']}/{p['subgroups']['other']['n']}（{pct(p['subgroups']['other']['reask_rate'])}）",
-                         f"{p['n_error_caught']}/{p['n_error']}（{pct(p['error_caught'])}）",
-                         f"{p['n_flip_caught']}/{p['n_flip']}（{pct(p['flip_caught'])}）",
-                         f"{p['n_flip'] - p['n_flip_caught']}"])
-    L.append(table(["條件", "特徵", "重問（全部）", "重問（紅旗+關鍵）", "重問（其他）", "抓到的錯誤", "抓到的極性翻轉", "漏掉的翻轉"], prow))
-    pa = cal["policy"]["ALL"]
-    best = max(FEATURES, key=lambda f: cal["by_condition"]["ALL"]["auc_error"][f] or 0)
-    L.append(f"**解讀注意**：Whisper 逐字機率不是校準過的機率（D-48 已註明）。本次（全部條件合併）：現行政策套在 `min_word_prob` 會重問 {pct(pa['min_word_prob']['reask_rate'])}、"
-             f"套在 `mean_word_prob` 會重問 {pct(pa['mean_word_prob']['reask_rate'])}；錯誤鑑別力（AUC）最高者為 `{best}`。"
-             "逐字最低機率容易被語助詞（耶、啦）與單一字的誤差拉低，直接把 0.75／0.9 套在 `min_word_prob` 的重問比例會偏高；"
-             "且這是合成語音的樂觀情況，真正的 0.9／0.75 要用真實錄音重算。\n")
+            L.append(f"**門檻表：`{f}`**（★ = 系統現行門檻 0.75／0.9）\n")
+            for c, v in cal["by_condition"].items():
+                L.append(f"{c}（句數 {v['n']}、錯誤 {v['n_error']}、翻轉 {v['n_flip']}）\n")
+                L.append(table(["門檻", "被要求重問", "抓到的錯誤", "抓到的極性翻轉", "重問中真有錯"],
+                               [[("★ " if t["threshold"] in MARK_THRESHOLDS else "") + f"{t['threshold']:.2f}",
+                                 f"{t['n_reask']}/{t['n']}（{pct(t['reask_rate'])}）",
+                                 f"{t['n_error_caught']}/{t['n_error']}（{pct(t['error_caught'])}）",
+                                 f"{t['n_flip_caught']}/{t['n_flip']}（{pct(t['flip_caught'])}）", pct(t["precision"])]
+                                for t in v["threshold_table"][f]]))
+        L.append(f"**依系統現行政策**（紅旗題＋關鍵題 < {thr_c}、其他 < {thr_o} 才重問）\n")
+        prow = []
+        for c, v in cal["policy"].items():
+            for f in ("min_word_prob", "mean_word_prob"):
+                p = v[f]
+                prow.append([c, f, f"{p['n_reask']}/{p['n']}（{pct(p['reask_rate'])}）",
+                             f"{p['subgroups']['gated']['n_reask']}/{p['subgroups']['gated']['n']}（{pct(p['subgroups']['gated']['reask_rate'])}）",
+                             f"{p['subgroups']['other']['n_reask']}/{p['subgroups']['other']['n']}（{pct(p['subgroups']['other']['reask_rate'])}）",
+                             f"{p['n_error_caught']}/{p['n_error']}（{pct(p['error_caught'])}）",
+                             f"{p['n_flip_caught']}/{p['n_flip']}（{pct(p['flip_caught'])}）",
+                             f"{p['n_flip'] - p['n_flip_caught']}"])
+        L.append(table(["條件", "特徵", "重問（全部）", "重問（紅旗+關鍵）", "重問（其他）", "抓到的錯誤", "抓到的極性翻轉", "漏掉的翻轉"], prow))
+        pa = cal["policy"]["ALL"]
+        best = max(FEATURES, key=lambda f: cal["by_condition"]["ALL"]["auc_error"][f] or 0)
+        L.append(f"**解讀注意**：Whisper 逐字機率不是校準過的機率（D-48 已註明）。本次（全部條件合併）：現行政策套在 `min_word_prob` 會重問 {pct(pa['min_word_prob']['reask_rate'])}、"
+                 f"套在 `mean_word_prob` 會重問 {pct(pa['mean_word_prob']['reask_rate'])}；錯誤鑑別力（AUC）最高者為 `{best}`。"
+                 "逐字最低機率容易被語助詞（耶、啦）與單一字的誤差拉低，直接把 0.75／0.9 套在 `min_word_prob` 的重問比例會偏高；"
+                 "且這是合成語音的樂觀情況，真正的 0.9／0.75 要用真實錄音重算。\n")
 
     L.append("## 5. 重現\n")
-    L.append("""```
+    if whisper:
+        L.append("""```
 # 1) 建 utterance 清單（專案 .venv）
 .venv/bin/python -m sim.stt_eval build
 # 2) 合成 + Whisper（ASR 環境；全程離線，音檔放 scratch）
@@ -677,6 +700,17 @@ uv run --offline --no-project --python 3.14 --with mlx-whisper --with opencc-pyt
 .venv/bin/python -m sim.stt_eval score --asr <scratch>/stt_asr_results.json
 ```
 換模型：A 段加 `--model <MLX 格式的路徑或 repo>` 並用新的 `--out`；換真實錄音：`--recordings-dir <含 <id>.wav 的目錄>`（條件改為 rec／rec_prompt）。
+報告 JSON 內含逐筆資料（`rows`），所有彙總數字可由 `rows` 重算（`analyze(rows)`）。""")
+    else:
+        L.append("""```
+# 1) 建 utterance 清單（專案 .venv）
+.venv/bin/python -m sim.stt_eval build
+# 2) 合成 + Cohere Transcribe 2（Cohere 環境；全程離線，音檔放 scratch；只有 clean、phone）
+<cohere-env>/.venv/bin/python -P sim/stt_cohere_asr.py --utterances reports/stt_utterances_2026-10-22.json \\
+    --model-dir <cohere-model-dir> --audio-dir <scratch>/audio --out <scratch>/stt_cohere_results.json
+# 3) 計分、出報告（專案 .venv）
+.venv/bin/python -m sim.stt_eval score --asr <scratch>/stt_cohere_results.json --out-dir <scratch> --stem <報告檔名>
+```
 報告 JSON 內含逐筆資料（`rows`），所有彙總數字可由 `rows` 重算（`analyze(rows)`）。""")
     L.extend(render_confirm_back(s["confirm_back"], conds))
     return "\n".join(L) + "\n"
