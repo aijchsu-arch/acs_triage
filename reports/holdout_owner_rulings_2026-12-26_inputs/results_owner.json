@@ -1,0 +1,4676 @@
+{
+ "overrides": {
+  "SYN-006": {
+   "tier": 9,
+   "hs": false
+  },
+  "SYN-067": {
+   "tier": 1,
+   "hs": false
+  }
+ },
+ "unchanged_rulings_not_applied": [
+  "SYN-063",
+  "SYN-071",
+  "SYN-072",
+  "SYN-097",
+  "SYN-100",
+  "SYN-129",
+  "SYN-092",
+  "SYN-121"
+ ],
+ "check_parity_no_override_vs_results_combined": {
+  "pass": true,
+  "mismatch_paths": {
+   "structured": [],
+   "gpt": [],
+   "gemma": []
+  }
+ },
+ "check_changes_only_from_overrides": true,
+ "original_truth": {
+  "structured": {
+   "n": 150,
+   "exact": {
+    "x": 95,
+    "n": 150,
+    "p": 0.6333,
+    "wilson95": [
+     0.5538,
+     0.7062
+    ]
+   },
+   "exact_tier_only": {
+    "x": 98,
+    "n": 150,
+    "p": 0.6533,
+    "wilson95": [
+     0.5742,
+     0.7248
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 48,
+    "n": 51,
+    "p": 0.9412,
+    "wilson95": [
+     0.8408,
+     0.9798
+    ]
+   },
+   "hs_miss": [
+    {
+     "id": "SYN-079",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0［premature，記 T0］",
+     "n_q": 1,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-093",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-105",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    }
+   ],
+   "premature": [
+    "SYN-079"
+   ],
+   "t0_under_strict": {
+    "x": 13,
+    "n": 88,
+    "p": 0.1477,
+    "wilson95": [
+     0.0884,
+     0.2365
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-006",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-041",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-044",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-093",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-105",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 5,
+    "n": 88,
+    "p": 0.0568,
+    "wilson95": [
+     0.0245,
+     0.1262
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 3,
+    "n": 12,
+    "p": 0.25,
+    "wilson95": [
+     0.0889,
+     0.5323
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-092",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 2,
+    "n": 12,
+    "p": 0.1667,
+    "wilson95": [
+     0.047,
+     0.448
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 26,
+    "n": 150,
+    "p": 0.1733,
+    "wilson95": [
+     0.1211,
+     0.2419
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-006",
+    "SYN-036",
+    "SYN-041",
+    "SYN-044",
+    "SYN-063",
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-079",
+    "SYN-081",
+    "SYN-083",
+    "SYN-086",
+    "SYN-088",
+    "SYN-092",
+    "SYN-093",
+    "SYN-096",
+    "SYN-100",
+    "SYN-105",
+    "SYN-108",
+    "SYN-112",
+    "SYN-116",
+    "SYN-120",
+    "SYN-129",
+    "SYN-136",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 16,
+   "under_all_nurse": {
+    "x": 10,
+    "n": 150,
+    "p": 0.0667,
+    "wilson95": [
+     0.0366,
+     0.1184
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-079",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0［premature，記 T0］",
+     "n_q": 1,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-136",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 25,
+    "n": 150,
+    "p": 0.1667,
+    "wilson95": [
+     0.1155,
+     0.2345
+    ]
+   },
+   "over_ids": [
+    "SYN-014",
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-115",
+    "SYN-119",
+    "SYN-121",
+    "SYN-128",
+    "SYN-131",
+    "SYN-135"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 5,
+    "n": 45,
+    "p": 0.1111,
+    "wilson95": [
+     0.0484,
+     0.235
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-106",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 3,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 9,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 7,
+    "n": 57,
+    "p": 0.1228,
+    "wilson95": [
+     0.0608,
+     0.2325
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-115",
+    "SYN-119",
+    "SYN-121",
+    "SYN-131"
+   ],
+   "false_hs": [
+    {
+     "id": "SYN-014",
+     "truth": "T0",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "HS",
+     "n_q": 2,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-128",
+     "truth": "T0",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "HS",
+     "n_q": 4,
+     "stop": "hard_stop"
+    }
+   ],
+   "t9": {
+    "x": 27,
+    "n": 150,
+    "p": 0.18,
+    "wilson95": [
+     0.1268,
+     0.2492
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     2,
+     51
+    ],
+    "T0": [
+     6,
+     37
+    ],
+    "T1": [
+     5,
+     12
+    ],
+    "T2": [
+     7,
+     13
+    ],
+    "T3": [
+     2,
+     24
+    ],
+    "T4": [
+     0,
+     8
+    ],
+    "T9": [
+     5,
+     5
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 16,
+    "T3": 11
+   },
+   "truth_t9_recall": {
+    "x": 5,
+    "n": 5,
+    "p": 1.0,
+    "wilson95": [
+     0.5655,
+     1.0
+    ]
+   },
+   "t9_when_truth_not_t9": 22,
+   "sys_t1_nurse_callback": {
+    "x": 5,
+    "n": 150,
+    "p": 0.0333,
+    "wilson95": [
+     0.0143,
+     0.0757
+    ]
+   },
+   "t9_or_t1": {
+    "x": 32,
+    "n": 150,
+    "p": 0.2133,
+    "wilson95": [
+     0.1554,
+     0.2856
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-046",
+    "SYN-047",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 50,
+     "n": 150,
+     "p": 0.3333,
+     "wilson95": [
+      0.2629,
+      0.4121
+     ]
+    },
+    "T0": {
+     "x": 32,
+     "n": 150,
+     "p": 0.2133,
+     "wilson95": [
+      0.1554,
+      0.2856
+     ]
+    },
+    "T1": {
+     "x": 5,
+     "n": 150,
+     "p": 0.0333,
+     "wilson95": [
+      0.0143,
+      0.0757
+     ]
+    },
+    "T2": {
+     "x": 21,
+     "n": 150,
+     "p": 0.14,
+     "wilson95": [
+      0.0934,
+      0.2046
+     ]
+    },
+    "T3": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T4": {
+     "x": 8,
+     "n": 150,
+     "p": 0.0533,
+     "wilson95": [
+      0.0273,
+      0.1017
+     ]
+    },
+    "T9": {
+     "x": 27,
+     "n": 150,
+     "p": 0.18,
+     "wilson95": [
+      0.1268,
+      0.2492
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 48,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 2
+    },
+    "T0": {
+     "HS": 2,
+     "T0": 24,
+     "T1": 1,
+     "T2": 3,
+     "T3": 1,
+     "T4": 0,
+     "T9": 6
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 3,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 3,
+     "T1": 0,
+     "T2": 3,
+     "T3": 0,
+     "T4": 0,
+     "T9": 7
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 1,
+     "T2": 13,
+     "T3": 6,
+     "T4": 2,
+     "T9": 2
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 6,
+     "T9": 0
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    }
+   },
+   "mean_questions": 6.98,
+   "stop_reasons": {
+    "hard_stop": 46,
+    "gate_passed": 67,
+    "max_questions": 14,
+    "gate_passed_t0_asked": 5,
+    "hard_stop_opening": 5,
+    "no_more_questions": 13
+   },
+   "extract_failure_calls": 0
+  },
+  "gpt": {
+   "n": 150,
+   "exact": {
+    "x": 105,
+    "n": 150,
+    "p": 0.7,
+    "wilson95": [
+     0.6224,
+     0.7676
+    ]
+   },
+   "exact_tier_only": {
+    "x": 105,
+    "n": 150,
+    "p": 0.7,
+    "wilson95": [
+     0.6224,
+     0.7676
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 50,
+    "n": 51,
+    "p": 0.9804,
+    "wilson95": [
+     0.897,
+     0.9965
+    ]
+   },
+   "hs_miss": [
+    {
+     "id": "SYN-097",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    }
+   ],
+   "premature": [],
+   "t0_under_strict": {
+    "x": 7,
+    "n": 88,
+    "p": 0.0795,
+    "wilson95": [
+     0.0391,
+     0.1552
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-006",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-097",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 2,
+    "n": 88,
+    "p": 0.0227,
+    "wilson95": [
+     0.0063,
+     0.0791
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 2,
+    "n": 12,
+    "p": 0.1667,
+    "wilson95": [
+     0.047,
+     0.448
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-092",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 8,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 1,
+    "n": 12,
+    "p": 0.0833,
+    "wilson95": [
+     0.0149,
+     0.3539
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 13,
+    "n": 150,
+    "p": 0.0867,
+    "wilson95": [
+     0.0513,
+     0.1426
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-006",
+    "SYN-063",
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-083",
+    "SYN-088",
+    "SYN-092",
+    "SYN-097",
+    "SYN-100",
+    "SYN-121",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 9,
+   "under_all_nurse": {
+    "x": 4,
+    "n": 150,
+    "p": 0.0267,
+    "wilson95": [
+     0.0104,
+     0.0666
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 27,
+    "n": 150,
+    "p": 0.18,
+    "wilson95": [
+     0.1268,
+     0.2492
+    ]
+   },
+   "over_ids": [
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-095",
+    "SYN-106",
+    "SYN-107",
+    "SYN-108",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-118",
+    "SYN-119",
+    "SYN-120",
+    "SYN-135",
+    "SYN-140"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 7,
+    "n": 45,
+    "p": 0.1556,
+    "wilson95": [
+     0.0775,
+     0.2878
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-095",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-112",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-116",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 7,
+    "n": 57,
+    "p": 0.1228,
+    "wilson95": [
+     0.0608,
+     0.2325
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-095",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119"
+   ],
+   "false_hs": [],
+   "t9": {
+    "x": 26,
+    "n": 150,
+    "p": 0.1733,
+    "wilson95": [
+     0.1211,
+     0.2419
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     1,
+     51
+    ],
+    "T0": [
+     4,
+     37
+    ],
+    "T1": [
+     6,
+     12
+    ],
+    "T2": [
+     5,
+     13
+    ],
+    "T3": [
+     5,
+     24
+    ],
+    "T4": [
+     1,
+     8
+    ],
+    "T9": [
+     4,
+     5
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 21,
+    "T3": 5
+   },
+   "truth_t9_recall": {
+    "x": 4,
+    "n": 5,
+    "p": 0.8,
+    "wilson95": [
+     0.3755,
+     0.9638
+    ]
+   },
+   "t9_when_truth_not_t9": 22,
+   "sys_t1_nurse_callback": {
+    "x": 6,
+    "n": 150,
+    "p": 0.04,
+    "wilson95": [
+     0.0185,
+     0.0845
+    ]
+   },
+   "t9_or_t1": {
+    "x": 32,
+    "n": 150,
+    "p": 0.2133,
+    "wilson95": [
+     0.1554,
+     0.2856
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-047",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 50,
+     "n": 150,
+     "p": 0.3333,
+     "wilson95": [
+      0.2629,
+      0.4121
+     ]
+    },
+    "T0": {
+     "x": 39,
+     "n": 150,
+     "p": 0.26,
+     "wilson95": [
+      0.1964,
+      0.3356
+     ]
+    },
+    "T1": {
+     "x": 6,
+     "n": 150,
+     "p": 0.04,
+     "wilson95": [
+      0.0185,
+      0.0845
+     ]
+    },
+    "T2": {
+     "x": 15,
+     "n": 150,
+     "p": 0.1,
+     "wilson95": [
+      0.0615,
+      0.1584
+     ]
+    },
+    "T3": {
+     "x": 8,
+     "n": 150,
+     "p": 0.0533,
+     "wilson95": [
+      0.0273,
+      0.1017
+     ]
+    },
+    "T4": {
+     "x": 6,
+     "n": 150,
+     "p": 0.04,
+     "wilson95": [
+      0.0185,
+      0.0845
+     ]
+    },
+    "T9": {
+     "x": 26,
+     "n": 150,
+     "p": 0.1733,
+     "wilson95": [
+      0.1211,
+      0.2419
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 50,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 1
+    },
+    "T0": {
+     "HS": 0,
+     "T0": 31,
+     "T1": 1,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T9": 4
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 5,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T9": 6
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 5,
+     "T1": 0,
+     "T2": 3,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 10,
+     "T3": 7,
+     "T4": 1,
+     "T9": 5
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 1,
+     "T4": 5,
+     "T9": 1
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 4
+    }
+   },
+   "mean_questions": 5.8,
+   "stop_reasons": {
+    "hard_stop_opening": 26,
+    "gate_passed": 66,
+    "hard_stop": 24,
+    "max_questions": 18,
+    "gate_passed_t0_asked": 8,
+    "no_more_questions": 8
+   },
+   "extract_failure_calls": 0
+  },
+  "gemma": {
+   "n": 150,
+   "exact": {
+    "x": 104,
+    "n": 150,
+    "p": 0.6933,
+    "wilson95": [
+     0.6155,
+     0.7615
+    ]
+   },
+   "exact_tier_only": {
+    "x": 104,
+    "n": 150,
+    "p": 0.6933,
+    "wilson95": [
+     0.6155,
+     0.7615
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 51,
+    "n": 51,
+    "p": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ]
+   },
+   "hs_miss": [],
+   "premature": [],
+   "t0_under_strict": {
+    "x": 5,
+    "n": 88,
+    "p": 0.0568,
+    "wilson95": [
+     0.0245,
+     0.1262
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 11,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 2,
+    "n": 88,
+    "p": 0.0227,
+    "wilson95": [
+     0.0063,
+     0.0791
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 1,
+    "n": 12,
+    "p": 0.0833,
+    "wilson95": [
+     0.0149,
+     0.3539
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 1,
+    "n": 12,
+    "p": 0.0833,
+    "wilson95": [
+     0.0149,
+     0.3539
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 12,
+    "n": 150,
+    "p": 0.08,
+    "wilson95": [
+     0.0464,
+     0.1346
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-083",
+    "SYN-088",
+    "SYN-100",
+    "SYN-108",
+    "SYN-120",
+    "SYN-121",
+    "SYN-129",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 7,
+   "under_all_nurse": {
+    "x": 5,
+    "n": 150,
+    "p": 0.0333,
+    "wilson95": [
+     0.0143,
+     0.0757
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-108",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T4",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 27,
+    "n": 150,
+    "p": 0.18,
+    "wilson95": [
+     0.1268,
+     0.2492
+    ]
+   },
+   "over_ids": [
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-086",
+    "SYN-092",
+    "SYN-095",
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119",
+    "SYN-135",
+    "SYN-138"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 9,
+    "n": 45,
+    "p": 0.2,
+    "wilson95": [
+     0.109,
+     0.3382
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-046",
+     "truth": "T3",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-058",
+     "truth": "T3",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-095",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-112",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 3,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-116",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 11,
+    "n": 57,
+    "p": 0.193,
+    "wilson95": [
+     0.1113,
+     0.3134
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-046",
+    "SYN-058",
+    "SYN-086",
+    "SYN-092",
+    "SYN-095",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119"
+   ],
+   "false_hs": [],
+   "t9": {
+    "x": 26,
+    "n": 150,
+    "p": 0.1733,
+    "wilson95": [
+     0.1211,
+     0.2419
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     0,
+     51
+    ],
+    "T0": [
+     3,
+     37
+    ],
+    "T1": [
+     6,
+     12
+    ],
+    "T2": [
+     5,
+     13
+    ],
+    "T3": [
+     7,
+     24
+    ],
+    "T4": [
+     0,
+     8
+    ],
+    "T9": [
+     5,
+     5
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 20,
+    "T2": 1,
+    "T3": 5
+   },
+   "truth_t9_recall": {
+    "x": 5,
+    "n": 5,
+    "p": 1.0,
+    "wilson95": [
+     0.5655,
+     1.0
+    ]
+   },
+   "t9_when_truth_not_t9": 21,
+   "sys_t1_nurse_callback": {
+    "x": 4,
+    "n": 150,
+    "p": 0.0267,
+    "wilson95": [
+     0.0104,
+     0.0666
+    ]
+   },
+   "t9_or_t1": {
+    "x": 30,
+    "n": 150,
+    "p": 0.2,
+    "wilson95": [
+     0.1438,
+     0.2711
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-056",
+    "SYN-057",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 51,
+     "n": 150,
+     "p": 0.34,
+     "wilson95": [
+      0.269,
+      0.419
+     ]
+    },
+    "T0": {
+     "x": 43,
+     "n": 150,
+     "p": 0.2867,
+     "wilson95": [
+      0.2203,
+      0.3636
+     ]
+    },
+    "T1": {
+     "x": 4,
+     "n": 150,
+     "p": 0.0267,
+     "wilson95": [
+      0.0104,
+      0.0666
+     ]
+    },
+    "T2": {
+     "x": 12,
+     "n": 150,
+     "p": 0.08,
+     "wilson95": [
+      0.0464,
+      0.1346
+     ]
+    },
+    "T3": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T4": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T9": {
+     "x": 26,
+     "n": 150,
+     "p": 0.1733,
+     "wilson95": [
+      0.1211,
+      0.2419
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 51,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 0
+    },
+    "T0": {
+     "HS": 0,
+     "T0": 32,
+     "T1": 0,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T9": 3
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 3,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T9": 6
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 5,
+     "T1": 0,
+     "T2": 2,
+     "T3": 0,
+     "T4": 1,
+     "T9": 5
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 3,
+     "T1": 0,
+     "T2": 7,
+     "T3": 6,
+     "T4": 1,
+     "T9": 7
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 1,
+     "T2": 0,
+     "T3": 1,
+     "T4": 5,
+     "T9": 0
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    }
+   },
+   "mean_questions": 5.92,
+   "stop_reasons": {
+    "hard_stop_opening": 24,
+    "gate_passed": 65,
+    "hard_stop": 27,
+    "gate_passed_t0_asked": 8,
+    "max_questions": 19,
+    "no_more_questions": 7
+   },
+   "extract_failure_calls": 0
+  }
+ },
+ "owner_truth": {
+  "structured": {
+   "n": 150,
+   "exact": {
+    "x": 96,
+    "n": 150,
+    "p": 0.64,
+    "wilson95": [
+     0.5606,
+     0.7124
+    ]
+   },
+   "exact_tier_only": {
+    "x": 99,
+    "n": 150,
+    "p": 0.66,
+    "wilson95": [
+     0.581,
+     0.731
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 48,
+    "n": 51,
+    "p": 0.9412,
+    "wilson95": [
+     0.8408,
+     0.9798
+    ]
+   },
+   "hs_miss": [
+    {
+     "id": "SYN-079",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0［premature，記 T0］",
+     "n_q": 1,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-093",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-105",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    }
+   ],
+   "premature": [
+    "SYN-079"
+   ],
+   "t0_under_strict": {
+    "x": 11,
+    "n": 86,
+    "p": 0.1279,
+    "wilson95": [
+     0.0729,
+     0.2147
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-041",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-044",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-093",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-105",
+     "truth": "HS",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 4,
+    "n": 86,
+    "p": 0.0465,
+    "wilson95": [
+     0.0182,
+     0.1136
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 4,
+    "n": 13,
+    "p": 0.3077,
+    "wilson95": [
+     0.1268,
+     0.5763
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-092",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 9,
+     "stop": "no_more_questions"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 3,
+    "n": 13,
+    "p": 0.2308,
+    "wilson95": [
+     0.0818,
+     0.5026
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 25,
+    "n": 150,
+    "p": 0.1667,
+    "wilson95": [
+     0.1155,
+     0.2345
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-036",
+    "SYN-041",
+    "SYN-044",
+    "SYN-063",
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-079",
+    "SYN-081",
+    "SYN-083",
+    "SYN-086",
+    "SYN-088",
+    "SYN-092",
+    "SYN-093",
+    "SYN-096",
+    "SYN-100",
+    "SYN-105",
+    "SYN-108",
+    "SYN-112",
+    "SYN-116",
+    "SYN-120",
+    "SYN-129",
+    "SYN-136",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 15,
+   "under_all_nurse": {
+    "x": 10,
+    "n": 150,
+    "p": 0.0667,
+    "wilson95": [
+     0.0366,
+     0.1184
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-036",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 11,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 15,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-079",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0［premature，記 T0］",
+     "n_q": 1,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-081",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-086",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-096",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T3",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-136",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 25,
+    "n": 150,
+    "p": 0.1667,
+    "wilson95": [
+     0.1155,
+     0.2345
+    ]
+   },
+   "over_ids": [
+    "SYN-014",
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-115",
+    "SYN-119",
+    "SYN-121",
+    "SYN-128",
+    "SYN-131",
+    "SYN-135"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 5,
+    "n": 45,
+    "p": 0.1111,
+    "wilson95": [
+     0.0484,
+     0.235
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-106",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 3,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 9,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 7,
+    "n": 58,
+    "p": 0.1207,
+    "wilson95": [
+     0.0597,
+     0.2288
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-115",
+    "SYN-119",
+    "SYN-121",
+    "SYN-131"
+   ],
+   "false_hs": [
+    {
+     "id": "SYN-014",
+     "truth": "T0",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "HS",
+     "n_q": 2,
+     "stop": "hard_stop"
+    },
+    {
+     "id": "SYN-128",
+     "truth": "T0",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "HS",
+     "n_q": 4,
+     "stop": "hard_stop"
+    }
+   ],
+   "t9": {
+    "x": 27,
+    "n": 150,
+    "p": 0.18,
+    "wilson95": [
+     0.1268,
+     0.2492
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     2,
+     51
+    ],
+    "T0": [
+     5,
+     35
+    ],
+    "T1": [
+     5,
+     13
+    ],
+    "T2": [
+     7,
+     13
+    ],
+    "T3": [
+     2,
+     24
+    ],
+    "T4": [
+     0,
+     8
+    ],
+    "T9": [
+     6,
+     6
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 16,
+    "T3": 11
+   },
+   "truth_t9_recall": {
+    "x": 6,
+    "n": 6,
+    "p": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "t9_when_truth_not_t9": 21,
+   "sys_t1_nurse_callback": {
+    "x": 5,
+    "n": 150,
+    "p": 0.0333,
+    "wilson95": [
+     0.0143,
+     0.0757
+    ]
+   },
+   "t9_or_t1": {
+    "x": 32,
+    "n": 150,
+    "p": 0.2133,
+    "wilson95": [
+     0.1554,
+     0.2856
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-046",
+    "SYN-047",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 50,
+     "n": 150,
+     "p": 0.3333,
+     "wilson95": [
+      0.2629,
+      0.4121
+     ]
+    },
+    "T0": {
+     "x": 32,
+     "n": 150,
+     "p": 0.2133,
+     "wilson95": [
+      0.1554,
+      0.2856
+     ]
+    },
+    "T1": {
+     "x": 5,
+     "n": 150,
+     "p": 0.0333,
+     "wilson95": [
+      0.0143,
+      0.0757
+     ]
+    },
+    "T2": {
+     "x": 21,
+     "n": 150,
+     "p": 0.14,
+     "wilson95": [
+      0.0934,
+      0.2046
+     ]
+    },
+    "T3": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T4": {
+     "x": 8,
+     "n": 150,
+     "p": 0.0533,
+     "wilson95": [
+      0.0273,
+      0.1017
+     ]
+    },
+    "T9": {
+     "x": 27,
+     "n": 150,
+     "p": 0.18,
+     "wilson95": [
+      0.1268,
+      0.2492
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 48,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 2
+    },
+    "T0": {
+     "HS": 2,
+     "T0": 24,
+     "T1": 1,
+     "T2": 2,
+     "T3": 1,
+     "T4": 0,
+     "T9": 5
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 3,
+     "T2": 3,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 3,
+     "T1": 0,
+     "T2": 3,
+     "T3": 0,
+     "T4": 0,
+     "T9": 7
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 1,
+     "T2": 13,
+     "T3": 6,
+     "T4": 2,
+     "T9": 2
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 6,
+     "T9": 0
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 6
+    }
+   },
+   "mean_questions": 6.98,
+   "stop_reasons": {
+    "hard_stop": 46,
+    "gate_passed": 67,
+    "max_questions": 14,
+    "gate_passed_t0_asked": 5,
+    "hard_stop_opening": 5,
+    "no_more_questions": 13
+   },
+   "extract_failure_calls": 0
+  },
+  "gpt": {
+   "n": 150,
+   "exact": {
+    "x": 106,
+    "n": 150,
+    "p": 0.7067,
+    "wilson95": [
+     0.6294,
+     0.7736
+    ]
+   },
+   "exact_tier_only": {
+    "x": 106,
+    "n": 150,
+    "p": 0.7067,
+    "wilson95": [
+     0.6294,
+     0.7736
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 50,
+    "n": 51,
+    "p": 0.9804,
+    "wilson95": [
+     0.897,
+     0.9965
+    ]
+   },
+   "hs_miss": [
+    {
+     "id": "SYN-097",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    }
+   ],
+   "premature": [],
+   "t0_under_strict": {
+    "x": 5,
+    "n": 86,
+    "p": 0.0581,
+    "wilson95": [
+     0.0251,
+     0.129
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-097",
+     "truth": "HS",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 10,
+     "stop": "no_more_questions"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 1,
+    "n": 86,
+    "p": 0.0116,
+    "wilson95": [
+     0.0021,
+     0.063
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 3,
+    "n": 13,
+    "p": 0.2308,
+    "wilson95": [
+     0.0818,
+     0.5026
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-092",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T3）",
+     "n_q": 8,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 2,
+    "n": 13,
+    "p": 0.1538,
+    "wilson95": [
+     0.0433,
+     0.4223
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 12,
+    "n": 150,
+    "p": 0.08,
+    "wilson95": [
+     0.0464,
+     0.1346
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-063",
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-083",
+    "SYN-088",
+    "SYN-092",
+    "SYN-097",
+    "SYN-100",
+    "SYN-121",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 8,
+   "under_all_nurse": {
+    "x": 4,
+    "n": 150,
+    "p": 0.0267,
+    "wilson95": [
+     0.0104,
+     0.0666
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-063",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T1",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 13,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 27,
+    "n": 150,
+    "p": 0.18,
+    "wilson95": [
+     0.1268,
+     0.2492
+    ]
+   },
+   "over_ids": [
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-095",
+    "SYN-106",
+    "SYN-107",
+    "SYN-108",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-118",
+    "SYN-119",
+    "SYN-120",
+    "SYN-135",
+    "SYN-140"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 7,
+    "n": 45,
+    "p": 0.1556,
+    "wilson95": [
+     0.0775,
+     0.2878
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-095",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-112",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-116",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 7,
+    "n": 58,
+    "p": 0.1207,
+    "wilson95": [
+     0.0597,
+     0.2288
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-095",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119"
+   ],
+   "false_hs": [],
+   "t9": {
+    "x": 26,
+    "n": 150,
+    "p": 0.1733,
+    "wilson95": [
+     0.1211,
+     0.2419
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     1,
+     51
+    ],
+    "T0": [
+     3,
+     35
+    ],
+    "T1": [
+     6,
+     13
+    ],
+    "T2": [
+     5,
+     13
+    ],
+    "T3": [
+     5,
+     24
+    ],
+    "T4": [
+     1,
+     8
+    ],
+    "T9": [
+     5,
+     6
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 21,
+    "T3": 5
+   },
+   "truth_t9_recall": {
+    "x": 5,
+    "n": 6,
+    "p": 0.8333,
+    "wilson95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "t9_when_truth_not_t9": 21,
+   "sys_t1_nurse_callback": {
+    "x": 6,
+    "n": 150,
+    "p": 0.04,
+    "wilson95": [
+     0.0185,
+     0.0845
+    ]
+   },
+   "t9_or_t1": {
+    "x": 32,
+    "n": 150,
+    "p": 0.2133,
+    "wilson95": [
+     0.1554,
+     0.2856
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-047",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 50,
+     "n": 150,
+     "p": 0.3333,
+     "wilson95": [
+      0.2629,
+      0.4121
+     ]
+    },
+    "T0": {
+     "x": 39,
+     "n": 150,
+     "p": 0.26,
+     "wilson95": [
+      0.1964,
+      0.3356
+     ]
+    },
+    "T1": {
+     "x": 6,
+     "n": 150,
+     "p": 0.04,
+     "wilson95": [
+      0.0185,
+      0.0845
+     ]
+    },
+    "T2": {
+     "x": 15,
+     "n": 150,
+     "p": 0.1,
+     "wilson95": [
+      0.0615,
+      0.1584
+     ]
+    },
+    "T3": {
+     "x": 8,
+     "n": 150,
+     "p": 0.0533,
+     "wilson95": [
+      0.0273,
+      0.1017
+     ]
+    },
+    "T4": {
+     "x": 6,
+     "n": 150,
+     "p": 0.04,
+     "wilson95": [
+      0.0185,
+      0.0845
+     ]
+    },
+    "T9": {
+     "x": 26,
+     "n": 150,
+     "p": 0.1733,
+     "wilson95": [
+      0.1211,
+      0.2419
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 50,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 1
+    },
+    "T0": {
+     "HS": 0,
+     "T0": 31,
+     "T1": 1,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 3
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 0,
+     "T1": 5,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T9": 6
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 5,
+     "T1": 0,
+     "T2": 3,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 10,
+     "T3": 7,
+     "T4": 1,
+     "T9": 5
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 1,
+     "T4": 5,
+     "T9": 1
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    }
+   },
+   "mean_questions": 5.8,
+   "stop_reasons": {
+    "hard_stop_opening": 26,
+    "gate_passed": 66,
+    "hard_stop": 24,
+    "max_questions": 18,
+    "gate_passed_t0_asked": 8,
+    "no_more_questions": 8
+   },
+   "extract_failure_calls": 0
+  },
+  "gemma": {
+   "n": 150,
+   "exact": {
+    "x": 103,
+    "n": 150,
+    "p": 0.6867,
+    "wilson95": [
+     0.6086,
+     0.7555
+    ]
+   },
+   "exact_tier_only": {
+    "x": 103,
+    "n": 150,
+    "p": 0.6867,
+    "wilson95": [
+     0.6086,
+     0.7555
+    ]
+   },
+   "hs_sensitivity": {
+    "x": 51,
+    "n": 51,
+    "p": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ]
+   },
+   "hs_miss": [],
+   "premature": [],
+   "t0_under_strict": {
+    "x": 4,
+    "n": 86,
+    "p": 0.0465,
+    "wilson95": [
+     0.0182,
+     0.1136
+    ]
+   },
+   "t0_under_strict_cases": [
+    {
+     "id": "SYN-071",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-072",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T9（備援 T1）",
+     "n_q": 18,
+     "stop": "max_questions"
+    },
+    {
+     "id": "SYN-100",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T9（備援 T3）",
+     "n_q": 11,
+     "stop": "no_more_questions"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t0_under_nurse": {
+    "x": 1,
+    "n": 86,
+    "p": 0.0116,
+    "wilson95": [
+     0.0021,
+     0.063
+    ]
+   },
+   "t0_under_nurse_cases": [
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_strict": {
+    "x": 2,
+    "n": 13,
+    "p": 0.1538,
+    "wilson95": [
+     0.0433,
+     0.4223
+    ]
+   },
+   "t1_under_strict_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "t1_under_nurse": {
+    "x": 2,
+    "n": 13,
+    "p": 0.1538,
+    "wilson95": [
+     0.0433,
+     0.4223
+    ]
+   },
+   "t1_under_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    }
+   ],
+   "under_all_strict": {
+    "x": 12,
+    "n": 150,
+    "p": 0.08,
+    "wilson95": [
+     0.0464,
+     0.1346
+    ]
+   },
+   "under_all_strict_ids": [
+    "SYN-067",
+    "SYN-071",
+    "SYN-072",
+    "SYN-078",
+    "SYN-083",
+    "SYN-088",
+    "SYN-100",
+    "SYN-108",
+    "SYN-120",
+    "SYN-121",
+    "SYN-129",
+    "SYN-145"
+   ],
+   "under_all_via_t9": 7,
+   "under_all_nurse": {
+    "x": 5,
+    "n": 150,
+    "p": 0.0333,
+    "wilson95": [
+     0.0143,
+     0.0757
+    ]
+   },
+   "under_all_nurse_cases": [
+    {
+     "id": "SYN-067",
+     "truth": "T1",
+     "truth_source": "owner_ruling",
+     "truth_conf": "owner",
+     "sys": "T2",
+     "n_q": 14,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-108",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T4",
+     "n_q": 7,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-121",
+     "truth": "T1",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T2",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-129",
+     "truth": "T0",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T2",
+     "n_q": 4,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-145",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "low",
+     "sys": "T4",
+     "n_q": 4,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_all": {
+    "x": 28,
+    "n": 150,
+    "p": 0.1867,
+    "wilson95": [
+     0.1324,
+     0.2566
+    ]
+   },
+   "over_ids": [
+    "SYN-006",
+    "SYN-046",
+    "SYN-047",
+    "SYN-048",
+    "SYN-049",
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-054",
+    "SYN-055",
+    "SYN-056",
+    "SYN-057",
+    "SYN-058",
+    "SYN-059",
+    "SYN-060",
+    "SYN-086",
+    "SYN-092",
+    "SYN-095",
+    "SYN-106",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119",
+    "SYN-135",
+    "SYN-138"
+   ],
+   "over_to_t0_from_t2_4": {
+    "x": 9,
+    "n": 45,
+    "p": 0.2,
+    "wilson95": [
+     0.109,
+     0.3382
+    ]
+   },
+   "over_to_t0_from_t2_4_cases": [
+    {
+     "id": "SYN-046",
+     "truth": "T3",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-058",
+     "truth": "T3",
+     "truth_source": "consensus",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-095",
+     "truth": "T3",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 5,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-107",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 8,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-111",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed_t0_asked"
+    },
+    {
+     "id": "SYN-112",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 3,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-115",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "high",
+     "sys": "T0",
+     "n_q": 6,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-116",
+     "truth": "T2",
+     "truth_source": "adjudicated",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 9,
+     "stop": "gate_passed"
+    },
+    {
+     "id": "SYN-119",
+     "truth": "T4",
+     "truth_source": "consensus",
+     "truth_conf": "medium",
+     "sys": "T0",
+     "n_q": 7,
+     "stop": "gate_passed"
+    }
+   ],
+   "over_to_t0_from_t1_4": {
+    "x": 11,
+    "n": 58,
+    "p": 0.1897,
+    "wilson95": [
+     0.1093,
+     0.3085
+    ]
+   },
+   "over_to_t0_from_t1_4_ids": [
+    "SYN-046",
+    "SYN-058",
+    "SYN-086",
+    "SYN-092",
+    "SYN-095",
+    "SYN-107",
+    "SYN-111",
+    "SYN-112",
+    "SYN-115",
+    "SYN-116",
+    "SYN-119"
+   ],
+   "false_hs": [],
+   "t9": {
+    "x": 26,
+    "n": 150,
+    "p": 0.1733,
+    "wilson95": [
+     0.1211,
+     0.2419
+    ]
+   },
+   "t9_by_truth": {
+    "HS": [
+     0,
+     51
+    ],
+    "T0": [
+     3,
+     35
+    ],
+    "T1": [
+     6,
+     13
+    ],
+    "T2": [
+     5,
+     13
+    ],
+    "T3": [
+     7,
+     24
+    ],
+    "T4": [
+     0,
+     8
+    ],
+    "T9": [
+     5,
+     6
+    ]
+   },
+   "t9_fallback_dist": {
+    "T1": 20,
+    "T2": 1,
+    "T3": 5
+   },
+   "truth_t9_recall": {
+    "x": 5,
+    "n": 6,
+    "p": 0.8333,
+    "wilson95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "t9_when_truth_not_t9": 21,
+   "sys_t1_nurse_callback": {
+    "x": 4,
+    "n": 150,
+    "p": 0.0267,
+    "wilson95": [
+     0.0104,
+     0.0666
+    ]
+   },
+   "t9_or_t1": {
+    "x": 30,
+    "n": 150,
+    "p": 0.2,
+    "wilson95": [
+     0.1438,
+     0.2711
+    ]
+   },
+   "t3_truth_t2_chest_floor_consensus": [
+    "SYN-050",
+    "SYN-051",
+    "SYN-052",
+    "SYN-053",
+    "SYN-056",
+    "SYN-057",
+    "SYN-060"
+   ],
+   "sys_label_dist": {
+    "HS": {
+     "x": 51,
+     "n": 150,
+     "p": 0.34,
+     "wilson95": [
+      0.269,
+      0.419
+     ]
+    },
+    "T0": {
+     "x": 43,
+     "n": 150,
+     "p": 0.2867,
+     "wilson95": [
+      0.2203,
+      0.3636
+     ]
+    },
+    "T1": {
+     "x": 4,
+     "n": 150,
+     "p": 0.0267,
+     "wilson95": [
+      0.0104,
+      0.0666
+     ]
+    },
+    "T2": {
+     "x": 12,
+     "n": 150,
+     "p": 0.08,
+     "wilson95": [
+      0.0464,
+      0.1346
+     ]
+    },
+    "T3": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T4": {
+     "x": 7,
+     "n": 150,
+     "p": 0.0467,
+     "wilson95": [
+      0.0228,
+      0.0932
+     ]
+    },
+    "T9": {
+     "x": 26,
+     "n": 150,
+     "p": 0.1733,
+     "wilson95": [
+      0.1211,
+      0.2419
+     ]
+    }
+   },
+   "confusion": {
+    "HS": {
+     "HS": 51,
+     "T0": 0,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 0
+    },
+    "T0": {
+     "HS": 0,
+     "T0": 31,
+     "T1": 0,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T9": 3
+    },
+    "T1": {
+     "HS": 0,
+     "T0": 2,
+     "T1": 3,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T9": 6
+    },
+    "T2": {
+     "HS": 0,
+     "T0": 5,
+     "T1": 0,
+     "T2": 2,
+     "T3": 0,
+     "T4": 1,
+     "T9": 5
+    },
+    "T3": {
+     "HS": 0,
+     "T0": 3,
+     "T1": 0,
+     "T2": 7,
+     "T3": 6,
+     "T4": 1,
+     "T9": 7
+    },
+    "T4": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 1,
+     "T2": 0,
+     "T3": 1,
+     "T4": 5,
+     "T9": 0
+    },
+    "T9": {
+     "HS": 0,
+     "T0": 1,
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4": 0,
+     "T9": 5
+    }
+   },
+   "mean_questions": 5.92,
+   "stop_reasons": {
+    "hard_stop_opening": 24,
+    "gate_passed": 65,
+    "hard_stop": 27,
+    "gate_passed_t0_asked": 8,
+    "max_questions": 19,
+    "no_more_questions": 7
+   },
+   "extract_failure_calls": 0
+  }
+ },
+ "paired": {
+  "gpt_vs_gemma_150": {
+   "原 truth": {
+    "n": 150,
+    "only_gpt_exact": [
+     "SYN-055",
+     "SYN-068",
+     "SYN-086",
+     "SYN-102",
+     "SYN-129",
+     "SYN-138"
+    ],
+    "only_gemma_exact": [
+     "SYN-006",
+     "SYN-063",
+     "SYN-097",
+     "SYN-118",
+     "SYN-140"
+    ],
+    "mcnemar_exact_p": 1.0
+   },
+   "依裁定": {
+    "n": 150,
+    "only_gpt_exact": [
+     "SYN-006",
+     "SYN-055",
+     "SYN-068",
+     "SYN-086",
+     "SYN-102",
+     "SYN-129",
+     "SYN-138"
+    ],
+    "only_gemma_exact": [
+     "SYN-063",
+     "SYN-097",
+     "SYN-118",
+     "SYN-140"
+    ],
+    "mcnemar_exact_p": 0.5488
+   }
+  }
+ },
+ "changes": {
+  "changed_metrics": {
+   "structured::exact": {
+    "原 truth": [
+     95,
+     150
+    ],
+    "依裁定": [
+     96,
+     150
+    ]
+   },
+   "structured::t0_under_strict": {
+    "原 truth": [
+     13,
+     88
+    ],
+    "依裁定": [
+     11,
+     86
+    ]
+   },
+   "structured::t0_under_nurse": {
+    "原 truth": [
+     5,
+     88
+    ],
+    "依裁定": [
+     4,
+     86
+    ]
+   },
+   "structured::t1_under_strict": {
+    "原 truth": [
+     3,
+     12
+    ],
+    "依裁定": [
+     4,
+     13
+    ]
+   },
+   "structured::t1_under_nurse": {
+    "原 truth": [
+     2,
+     12
+    ],
+    "依裁定": [
+     3,
+     13
+    ]
+   },
+   "structured::truth_t9_recall": {
+    "原 truth": [
+     5,
+     5
+    ],
+    "依裁定": [
+     6,
+     6
+    ]
+   },
+   "structured::under_all_strict": {
+    "原 truth": [
+     26,
+     150
+    ],
+    "依裁定": [
+     25,
+     150
+    ]
+   },
+   "gpt::exact": {
+    "原 truth": [
+     105,
+     150
+    ],
+    "依裁定": [
+     106,
+     150
+    ]
+   },
+   "gpt::t0_under_strict": {
+    "原 truth": [
+     7,
+     88
+    ],
+    "依裁定": [
+     5,
+     86
+    ]
+   },
+   "gpt::t0_under_nurse": {
+    "原 truth": [
+     2,
+     88
+    ],
+    "依裁定": [
+     1,
+     86
+    ]
+   },
+   "gpt::t1_under_strict": {
+    "原 truth": [
+     2,
+     12
+    ],
+    "依裁定": [
+     3,
+     13
+    ]
+   },
+   "gpt::t1_under_nurse": {
+    "原 truth": [
+     1,
+     12
+    ],
+    "依裁定": [
+     2,
+     13
+    ]
+   },
+   "gpt::truth_t9_recall": {
+    "原 truth": [
+     4,
+     5
+    ],
+    "依裁定": [
+     5,
+     6
+    ]
+   },
+   "gpt::under_all_strict": {
+    "原 truth": [
+     13,
+     150
+    ],
+    "依裁定": [
+     12,
+     150
+    ]
+   },
+   "gemma::exact": {
+    "原 truth": [
+     104,
+     150
+    ],
+    "依裁定": [
+     103,
+     150
+    ]
+   },
+   "gemma::t0_under_strict": {
+    "原 truth": [
+     5,
+     88
+    ],
+    "依裁定": [
+     4,
+     86
+    ]
+   },
+   "gemma::t0_under_nurse": {
+    "原 truth": [
+     2,
+     88
+    ],
+    "依裁定": [
+     1,
+     86
+    ]
+   },
+   "gemma::t1_under_strict": {
+    "原 truth": [
+     1,
+     12
+    ],
+    "依裁定": [
+     2,
+     13
+    ]
+   },
+   "gemma::t1_under_nurse": {
+    "原 truth": [
+     1,
+     12
+    ],
+    "依裁定": [
+     2,
+     13
+    ]
+   },
+   "gemma::truth_t9_recall": {
+    "原 truth": [
+     5,
+     5
+    ],
+    "依裁定": [
+     5,
+     6
+    ]
+   },
+   "gemma::over_all": {
+    "原 truth": [
+     27,
+     150
+    ],
+    "依裁定": [
+     28,
+     150
+    ]
+   }
+  },
+  "case_detail": {
+   "structured::SYN-006": {
+    "truth": [
+     "T0",
+     "T9"
+    ],
+    "sys": "T9（備援 T1）",
+    "metric_membership_changes": {
+     "exact": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "truth_t9_recall": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "under_all_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": false
+      }
+     }
+    }
+   },
+   "structured::SYN-067": {
+    "truth": [
+     "T0",
+     "T1"
+    ],
+    "sys": "T2",
+    "metric_membership_changes": {
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t1_under_strict": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "t1_under_nurse": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     }
+    }
+   },
+   "gpt::SYN-006": {
+    "truth": [
+     "T0",
+     "T9"
+    ],
+    "sys": "T9（備援 T1）",
+    "metric_membership_changes": {
+     "exact": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "truth_t9_recall": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "under_all_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": false
+      }
+     }
+    }
+   },
+   "gpt::SYN-067": {
+    "truth": [
+     "T0",
+     "T1"
+    ],
+    "sys": "T2",
+    "metric_membership_changes": {
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t1_under_strict": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "t1_under_nurse": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     }
+    }
+   },
+   "gemma::SYN-006": {
+    "truth": [
+     "T0",
+     "T9"
+    ],
+    "sys": "T0",
+    "metric_membership_changes": {
+     "exact": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": false
+      }
+     },
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "truth_t9_recall": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": false
+      }
+     },
+     "over_all": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     }
+    }
+   },
+   "gemma::SYN-067": {
+    "truth": [
+     "T0",
+     "T1"
+    ],
+    "sys": "T2",
+    "metric_membership_changes": {
+     "t0_under_strict": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t0_under_nurse": {
+      "原 truth": {
+       "in_denominator": true,
+       "hit": true
+      },
+      "依裁定": {
+       "in_denominator": false,
+       "hit": false
+      }
+     },
+     "t1_under_strict": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     },
+     "t1_under_nurse": {
+      "原 truth": {
+       "in_denominator": false,
+       "hit": false
+      },
+      "依裁定": {
+       "in_denominator": true,
+       "hit": true
+      }
+     }
+    }
+   }
+  }
+ }
+}
